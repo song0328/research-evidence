@@ -28,3 +28,7 @@ Each directory retains the files and license of the corresponding public ZIP. Wo
 * [Local search](packages/local-search-traps-package) · [ZIP](https://neuron-1a6.pages.dev/results/local-search-traps-reproducibility.zip)
 * [Random cluster on the cube and K₅](packages/random-cluster-package) · [ZIP](https://neuron-1a6.pages.dev/results/random-cluster-reproducibility.zip)
 * [RF passivity](packages/rf-passivity-package) · [ZIP](https://neuron-1a6.pages.dev/results/rf-passivity-reproducibility.zip). The release check reproduced the quoted row with `python -I check_rf_passivity.py --excerpt`. The manufacturer returned HTTP 403 for the source download, so the full original file was not independently rechecked in this release.
+
+## Additional comparisons
+
+[Joint color substitutions and the NIST repeated-load table](checks/comparisons.md) include a runnable [checker](checks/comparisons.py) and the precise eligibility conditions.
