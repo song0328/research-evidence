@@ -32,3 +32,5 @@ Each directory retains the files and license of the corresponding public ZIP. Wo
 ## Additional comparisons
 
 [Joint color substitutions and the NIST repeated-load table](checks/comparisons.md) include a runnable [checker](checks/comparisons.py) and the precise eligibility conditions.
+
+[Quantized RGBA8 layers](checks/rgba.md) gives an exact pixel checker and a two-layer counterexample on opaque backgrounds.
