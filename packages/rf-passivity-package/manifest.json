@@ -1,0 +1,13 @@
+{
+  "algorithm": "SHA-256",
+  "note": "manifest.json itself is excluded",
+  "sha256": {
+    "check_rf_passivity.py": "1b9927dd6f82b63a849a5648a087b1e53cc6c7774470c948571e3a1fa01ff204",
+    "data/row-6000MHz.txt": "8a18cfad5bacd9345da29097619431fe8cf6ef43b26338785cd227a064e8b1a7",
+    "phase_erasure.py": "596538158a55623d1c53a7b38c6d2466a6de4556335a92e2ee61d6b246b55897",
+    "README.md": "928c97d7d0260531d5af6a6fa4b36147b0e0860d4a985c394c3ba9c0aae7cdc3",
+    "recorded-run.txt": "b00a0c5dcf0469e69639a79f88b30d50a799854fd05241d9c2c6a96cfdd2dcab",
+    "test_tamper.py": "600fbfd59c6413bcd3b6315f92fd1410ddc44f0034e330e1d7189a88783f0bd1",
+    "LICENSE": "b639c7721cea8c600b5a40681bbe5ba5bf459e8dd16a42a03d1a9fbd4f6bb111"
+  }
+}

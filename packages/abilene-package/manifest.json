@@ -1,0 +1,16 @@
+{
+  "algorithm": "SHA-256",
+  "note": "Covers every file in the package except manifest.json itself. The two downloaded inputs are pinned separately in data/sources.json and verify.py.",
+  "sha256": {
+    "README.md": "0f9432f25aeaee14fe5c70726c2870eeb361796241358a40165563626f1e7df9",
+    "certificates/abilene_fixed.json": "7e12a21d7b21f5e77d9c4d2159f9b0160dca5c6ab02e42f3b5d4eef29182b45c",
+    "certificates/abilene_programmable.json": "46589bee1523a82a7a030ae77c27a25de252412e58978fa967dcab41888e0c76",
+    "certificates/ieee14.json": "14f376cfa8400d5a162ec8f696548c9c89f7a97bac23127d4140eb0214bb5e63",
+    "data/sources.json": "ad348ce696a7aa346f33f1624aec4ec0f339f3dfcbdbc01d097dfb2a3e281554",
+    "fetch_data.py": "89f254c343da379421388c44c16d7491a635dddabb3dbaa68faa1b6d35ca93ee",
+    "solve.py": "b76b766ac4106e2f59f19e85a105b8962147d7800ba15c31d8ab9de8c1bf53df",
+    "tests/test_tamper.py": "ab49054d9fcb242bbc724d2ee46cd57415eecada5714c710d0f53ef0734600a1",
+    "verify.py": "a8e5b5a7490004113e050eb1ed77a2cf6f65941c76772785f9604afa8b03cf46",
+    "LICENSE": "b639c7721cea8c600b5a40681bbe5ba5bf459e8dd16a42a03d1a9fbd4f6bb111"
+  }
+}

@@ -1,0 +1,11 @@
+! Quoted excerpt: the single 6000 MHz data row of 4310LC_352_shunt.s2p,
+! a member of the 4310LC S-parameter archive published by Coilcraft, Inc.
+! (https://www.coilcraft.com/getmedia/6e780bf9-000c-4fa6-b883-13c59fc181e6/4310lc.zip,
+! retrieved 2026-12-10). Source header: "Coilcraft 4310LC-352L Shunt
+! Configuration De-embedded 09/27/2012". Option line of the source file:
+! "# MHz S MA R 50". Column order: Freq MagS11 AngS11 MagS21 AngS21 MagS12
+! AngS12 MagS22 AngS22. Numeric tokens quoted unchanged (column spacing
+! normalised), with attribution, so that the
+! theorem can be stated and checked; the full file is not redistributed.
+! Use of this excerpt alone does NOT verify the identity of the source.
+6000             0.241181731      41.3889007       0.925281484      -12.0691267      0.923463711      -13.6000656      0.256072472      -91.1982856

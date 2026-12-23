@@ -1,0 +1,19 @@
+{
+  "algorithm": "SHA-256",
+  "sha256": {
+    "README.md": "ffc5bd5206a3839530124564c641948811832d96c54e3df2341be27bda78c065",
+    "census_tsp_metric.py": "64309fafa6ae507d484564023a38a53f6c9820a662ce44f08fce965caf81adbd",
+    "check_mixed_escape.py": "ea40ed5392e83b60d4d474bfd2d97c18a94fad69911da50e94c726a471807faa",
+    "data/kempe_witness_k3.json": "7b8c705fd7391dcd699d45884ffe3bce56382612406b01a336ac03328c5091ac",
+    "data/minimality_expected.json": "46cb798da48e70dc550a11ccf69e8963e341725bc5de5f03db9b34e6a806f494",
+    "data/tsp8_trap.json": "71c5d54b53a1dedd28ca44f71d86679e27d082b6129b9329e23b73e42759943b",
+    "make_manifest.py": "406fbc464ff9c20f81b3c88fdfce411cd8376119fb8849db34803d61f4512ee3",
+    "search_kempe_minimality.py": "a13ea5610c5620d9c717a1490069d8a1252fc4042cf13ada715481f931698663",
+    "tamper_test.py": "cb43ce5cf0513edd99e153b2b7f39c4b3d93241a2afc368d6b85b14a39c7fa88",
+    "verify.py": "7df2e3d4cb82ecec859ed38417e1a6f2cc49f8babc053fce42f3bde45214fe08",
+    "verify_kempe_family.py": "e8287d61f734312ad45648fd96f747fb42707b088e9cd4881e18ec1d5f851610",
+    "verify_kempe_witness.py": "f2d8e1902e61185215873d18d79989efd7827eaafb08b497fba8384287608c37",
+    "verify_tsp_trap.py": "4b4b9f641c35d16023f81d4fbd6a36198e251f485a1a092f5a64f1f6347ddeac",
+    "LICENSE": "b639c7721cea8c600b5a40681bbe5ba5bf459e8dd16a42a03d1a9fbd4f6bb111"
+  }
+}

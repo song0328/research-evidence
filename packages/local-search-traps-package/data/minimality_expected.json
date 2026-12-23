@@ -1,0 +1,308 @@
+{
+ "description": "Expected outputs of search_kempe_minimality.py. 'long' cases run only with verify.py --full. seconds_recorded is the wall time of one run on a laptop (informational only).",
+ "cases": [
+  {
+   "k": 2,
+   "n": 2,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 0.0,
+   "expected": {
+    "strict_configurations": 1,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 2,
+   "n": 3,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 0.0,
+   "expected": {
+    "strict_configurations": 1,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 2,
+   "n": 4,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 0.0,
+   "expected": {
+    "strict_configurations": 11,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 2,
+   "n": 5,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 0.0,
+   "expected": {
+    "strict_configurations": 57,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 2,
+   "n": 6,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 0.0,
+   "expected": {
+    "strict_configurations": 2115,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 2,
+   "n": 7,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 0.5,
+   "expected": {
+    "strict_configurations": 45737,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 2,
+   "n": 8,
+   "max_edges": null,
+   "long": true,
+   "seconds_recorded": 133.8,
+   "expected": {
+    "strict_configurations": 6546619,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 3,
+   "n": 3,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 0.0,
+   "expected": {
+    "strict_configurations": 1,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 3,
+   "n": 4,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 0.0,
+   "expected": {
+    "strict_configurations": 1,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 3,
+   "n": 5,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 0.0,
+   "expected": {
+    "strict_configurations": 8,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 3,
+   "n": 6,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 0.0,
+   "expected": {
+    "strict_configurations": 394,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 3,
+   "n": 7,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 0.1,
+   "expected": {
+    "strict_configurations": 5809,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 3,
+   "n": 8,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 10.7,
+   "expected": {
+    "strict_configurations": 355647,
+    "openers": 162,
+    "min_opener_edges": 13,
+    "opener_edge_histogram": {
+     "13": 72,
+     "14": 72,
+     "15": 18
+    }
+   }
+  },
+  {
+   "k": 3,
+   "n": 9,
+   "max_edges": 12,
+   "long": false,
+   "seconds_recorded": 13.1,
+   "expected": {
+    "strict_configurations": 333555,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 3,
+   "n": 10,
+   "max_edges": 12,
+   "long": false,
+   "seconds_recorded": 34.2,
+   "expected": {
+    "strict_configurations": 169296,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 3,
+   "n": 11,
+   "max_edges": 12,
+   "long": true,
+   "seconds_recorded": 53.8,
+   "expected": {
+    "strict_configurations": 31104,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 3,
+   "n": 12,
+   "max_edges": 12,
+   "long": true,
+   "seconds_recorded": 22.8,
+   "expected": {
+    "strict_configurations": 13824,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 4,
+   "n": 4,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 0.0,
+   "expected": {
+    "strict_configurations": 1,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 4,
+   "n": 5,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 0.0,
+   "expected": {
+    "strict_configurations": 1,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 4,
+   "n": 6,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 0.0,
+   "expected": {
+    "strict_configurations": 8,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 4,
+   "n": 7,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 0.0,
+   "expected": {
+    "strict_configurations": 369,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 4,
+   "n": 8,
+   "max_edges": null,
+   "long": false,
+   "seconds_recorded": 1.4,
+   "expected": {
+    "strict_configurations": 123788,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  },
+  {
+   "k": 4,
+   "n": 9,
+   "max_edges": null,
+   "long": true,
+   "seconds_recorded": 80.2,
+   "expected": {
+    "strict_configurations": 5786395,
+    "openers": 0,
+    "min_opener_edges": null,
+    "opener_edge_histogram": {}
+   }
+  }
+ ]
+}

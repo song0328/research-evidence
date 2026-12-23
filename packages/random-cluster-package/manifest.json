@@ -1,0 +1,18 @@
+{
+  "algorithm": "SHA-256",
+  "note": "SHA-256 of every file in this package except manifest.json itself",
+  "sha256": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "README.md": "294feb5e39855c601d1269db8ff58040a7ae08fe7ce3aee01a6f7484a11cf7bc",
+    "bernstein_certificate.py": "da3888042157874cf85371216398d52e3d840faf73d7c1e8aac0eb3181d776f0",
+    "certificates/K5.json": "d26b6567a34aa9e7a5eb9463651787c0f95bed037c3f87dd2370cdd8340586f5",
+    "certificates/cube.json": "800fc75a8727e47a5472b25aea59ac4734c81e09a7c17bb9be4413084f1155a7",
+    "certify.py": "a18a0707978d0f1a6f42573befdfec73c8a7fd32a6662ee94f51dd2fa08ef44b",
+    "expected_output.txt": "0a0faeba40a6d493bde7e2b2e5e458e1d130ce6390d9fbdc70997fe4c62c266d",
+    "inputs/K5.json": "243b15648f34e6651666c9f466909bf37f092a9efc5cb5253094a42575ecbd79",
+    "inputs/cube.json": "8cf38bab2ebd673d82d5c6599dd8dd616532f8fa7b0c1b2b7d1c218c2527098b",
+    "test_package.py": "8482f324fbc3a2bde1e7508fe580a7b8f214486b02b8ebc97dfa845d1826c7aa",
+    "verify.py": "eb20446d324f467ca507994ae3a109095db0127fc9d1f3d923070e22518d0d06",
+    "LICENSE": "b639c7721cea8c600b5a40681bbe5ba5bf459e8dd16a42a03d1a9fbd4f6bb111"
+  }
+}

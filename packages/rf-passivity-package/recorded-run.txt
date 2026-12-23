@@ -1,0 +1,268 @@
+# Recorded run of rf-passivity-package from a fresh extraction of rf-passivity-reproducibility.zip
+# Date (UTC): 2026-12-11T12:46:44Z
+# Python: 3.13.7 Windows
+# Source archive: local copy (src/4310lc.zip), SHA-256 b65de21430a016134cccb63e213cdcad00e7cf413ca6f7c5a2666402148e301c
+# The manufacturer URL returned HTTP 403 to this machine at run time, so the
+# archive retrieved on 2026-12-10 was supplied with --zip.
+# All package files run were byte-identical to those in manifest.json; this file was added afterwards.
+
+$ python -I rf-passivity-package/check_rf_passivity.py --download
+SOURCE NOT AVAILABLE: HTTP Error 403: Forbidden
+Download the archive manually and pass it with --zip or --s2p.
+[exit code 3; wall time 0.43 s]
+
+$ python -I rf-passivity-package/check_rf_passivity.py --zip src/4310lc.zip
+PASS: ||S(1,i)||^2 in [2.66288529045265429553780427110937..., 2.66288529045265429553780427110937...] > 2.645 = 2*(23/20)^2
+{
+  "status": "PASS",
+  "statement": "||S a||^2 > 2*(23/20)^2 for a=(1,i) at 6000 MHz; hence every passive response P has ||S - P||_2 > 3/20 at that frequency",
+  "source": "local zip",
+  "member": "4310LC_352_shunt.s2p",
+  "member_sha256": "d737d25f9a50ec0265a9a54dd8ed144d2a58dff57d28e9ad58057eb7c5f87587",
+  "zip_sha256": "b65de21430a016134cccb63e213cdcad00e7cf413ca6f7c5a2666402148e301c",
+  "zip_sha256_matches_recorded": true,
+  "rows_parsed": 115,
+  "witness_row": [
+    "6000",
+    "0.241181731",
+    "41.3889007",
+    "0.925281484",
+    "-12.0691267",
+    "0.923463711",
+    "-13.6000656",
+    "0.256072472",
+    "-91.1982856"
+  ],
+  "incident": [
+    "1",
+    "i"
+  ],
+  "incident_power": "2",
+  "pi_enclosure": [
+    "3.14159265358979323846264338327950288419716939937510",
+    "3.14159265358979323846264338327950288419716939937511"
+  ],
+  "reflected_wave": [
+    {
+      "real": [
+        "0.398090216384081007001692479320824307897016030",
+        "0.398090216384081007001692479320824307897016031"
+      ],
+      "imag": [
+        "1.057031754978888156322772231859325623412386666",
+        "1.057031754978888156322772231859325623412386667"
+      ]
+    },
+    {
+      "real": [
+        "1.160845575903477971719196290772354182856178022",
+        "1.160845575903477971719196290772354182856178023"
+      ],
+      "imag": [
+        "-0.198823761013376300336229824922959503012934748",
+        "-0.198823761013376300336229824922959503012934747"
+      ]
+    }
+  ],
+  "reflected_power": [
+    "2.662885290452654295537804271109378500138614474",
+    "2.662885290452654295537804271109378500138614475"
+  ],
+  "power_ratio": [
+    "1.331442645226327147768902135554689250069307237",
+    "1.331442645226327147768902135554689250069307238"
+  ],
+  "threshold_2_times_(23/20)^2": "529/200 = 2.645",
+  "certified_gain_lower_bound": "23/20",
+  "certified_error_lower_bound_for_every_passive_model": "3/20",
+  "enclosure_width_below": "1e-40",
+  "identity_control_power": [
+    "2.000000",
+    "2.000000"
+  ],
+  "witness_single_port_powers_exact": [
+    "914314452001398617/1000000000000000000",
+    "183671667290016461/200000000000000000"
+  ],
+  "all_rows_single_port_maxima": [
+    {
+      "port": 1,
+      "frequency_MHz": "4397.33293",
+      "power_exact": "101418641241230854001/100000000000000000000",
+      "power_decimal": "1.01418641241230854001",
+      "rows_above_one": 2
+    },
+    {
+      "port": 2,
+      "frequency_MHz": "4397.33293",
+      "power_exact": "99918847285922730361/100000000000000000000",
+      "power_decimal": "0.99918847285922730361",
+      "rows_above_one": 0
+    }
+  ],
+  "single_port_tests_cannot_reach_0.01": true,
+  "quoted_excerpt_equals_verified_row": true,
+  "diagnostic_float_sigma_max_at_6000MHz_NOT_CERTIFIED": 1.1686960672659863,
+  "python": "3.13.7"
+}
+[exit code 0; wall time 1.35 s]
+
+$ python -I rf-passivity-package/phase_erasure.py --zip src/4310lc.zip
+{
+  "status": "PASS",
+  "row": [
+    "6000",
+    "0.241181731",
+    "41.3889007",
+    "0.925281484",
+    "-12.0691267",
+    "0.923463711",
+    "-13.6000656",
+    "0.256072472",
+    "-91.1982856"
+  ],
+  "T": [
+    [
+      "241181731/1000000000",
+      "923463711/1000000000"
+    ],
+    [
+      "231320371/250000000",
+      "-32009059/125000000"
+    ]
+  ],
+  "U": [
+    [
+      "241181731/1000000000",
+      "923463711/1000000000"
+    ],
+    [
+      "231320371/250000000",
+      "32009059/125000000"
+    ]
+  ],
+  "I_minus_TtT": [
+    [
+      "85685547998601383/1000000000000000000",
+      "14216540569044707/1000000000000000000"
+    ],
+    [
+      "14216540569044707/1000000000000000000",
+      "16328332709983539/200000000000000000"
+    ]
+  ],
+  "det_I_minus_TtT": "424587540940052726931451637403521/62500000000000000000000000000000000",
+  "T_is_strict_contraction": true,
+  "I_minus_UtU": [
+    [
+      "85685547998601383/1000000000000000000",
+      "-459661693238372189/1000000000000000000"
+    ],
+    [
+      "-459661693238372189/1000000000000000000",
+      "16328332709983539/200000000000000000"
+    ]
+  ],
+  "det_I_minus_UtU": "-12768335096873452459006911857842471/62500000000000000000000000000000000",
+  "U_is_contraction": false,
+  "single_port_powers_S_T_U_identical": [
+    "914314452001398617/1000000000000000000",
+    "183671667290016461/200000000000000000"
+  ],
+  "power_T(1,i)=power_U(1,i)": "916336394225740461/500000000000000000",
+  "one_probe_is_not_a_complete_passivity_test": true,
+  "source": "hash-verified source member"
+}
+[exit code 0; wall time 0.30 s]
+
+$ python -I rf-passivity-package/test_tamper.py --zip src/4310lc.zip
+PASS     manifest: every listed file matches its SHA-256
+PASS     excerpt: certificate passes on the quoted row
+PASS     excerpt tamper (S11 magnitude set to 0): different enclosure
+PASS     excerpt tamper (S11 magnitude set to 0): certificate no longer passes
+PASS     excerpt tamper (S12 angle shifted by 180 deg): different enclosure
+PASS     excerpt tamper (S12 angle shifted by 180 deg): certificate no longer passes
+PASS     excerpt tamper (S22 angle shifted by 180 deg): different enclosure
+PASS     excerpt tamper (S22 angle shifted by 180 deg): certificate no longer passes
+PASS     control: identity matrix gives exactly ||a||^2 = 2
+PASS     phase erasure: exact checks pass on the quoted row
+PASS     source: pinned member passes the full checker
+PASS     source: quoted excerpt equals the verified 6000 MHz row
+PASS     source tamper (S11 magnitude in 6000 MHz row): hash gate rejects, exit 2
+PASS     source tamper (appended comment only): hash gate rejects, exit 2
+PASS     source tamper: bypassing the gate, tampered row gives a different, failing result
+PASS     phase erasure: passes on the hash-verified member
+16 passed, 0 failed, 0 skipped
+[exit code 0; wall time 6.55 s]
+
+$ python -I rf-passivity-package/test_tamper.py
+PASS     manifest: every listed file matches its SHA-256
+PASS     excerpt: certificate passes on the quoted row
+PASS     excerpt tamper (S11 magnitude set to 0): different enclosure
+PASS     excerpt tamper (S11 magnitude set to 0): certificate no longer passes
+PASS     excerpt tamper (S12 angle shifted by 180 deg): different enclosure
+PASS     excerpt tamper (S12 angle shifted by 180 deg): certificate no longer passes
+PASS     excerpt tamper (S22 angle shifted by 180 deg): different enclosure
+PASS     excerpt tamper (S22 angle shifted by 180 deg): certificate no longer passes
+PASS     control: identity matrix gives exactly ||a||^2 = 2
+PASS     phase erasure: exact checks pass on the quoted row
+SKIPPED  source: pinned member passes the full checker
+SKIPPED  source: quoted excerpt equals the verified 6000 MHz row
+SKIPPED  source tamper (S11 magnitude in 6000 MHz row): hash gate rejects, exit 2
+SKIPPED  source tamper (appended comment only): hash gate rejects, exit 2
+SKIPPED  source tamper: bypassing the gate, tampered row gives a different, failing result
+SKIPPED  phase erasure: passes on the hash-verified member
+10 passed, 0 failed, 6 skipped
+[exit code 0; wall time 3.79 s]
+
+$ python -I rf-passivity-package/check_rf_passivity.py --excerpt
+PASS on the quoted row; run with --download, --zip or --s2p to verify the source.
+{
+  "status": "PASS (excerpt only: source identity NOT verified)",
+  "source": "quoted excerpt data/row-6000MHz.txt",
+  "witness_row": [
+    "6000",
+    "0.241181731",
+    "41.3889007",
+    "0.925281484",
+    "-12.0691267",
+    "0.923463711",
+    "-13.6000656",
+    "0.256072472",
+    "-91.1982856"
+  ],
+  "incident": [
+    "1",
+    "i"
+  ],
+  "reflected_wave": [
+    {
+      "real": [
+        "0.398090216384081007001692479320824307897016030",
+        "0.398090216384081007001692479320824307897016031"
+      ],
+      "imag": [
+        "1.057031754978888156322772231859325623412386666",
+        "1.057031754978888156322772231859325623412386667"
+      ]
+    },
+    {
+      "real": [
+        "1.160845575903477971719196290772354182856178022",
+        "1.160845575903477971719196290772354182856178023"
+      ],
+      "imag": [
+        "-0.198823761013376300336229824922959503012934748",
+        "-0.198823761013376300336229824922959503012934747"
+      ]
+    }
+  ],
+  "reflected_power": [
+    "2.662885290452654295537804271109378500138614474",
+    "2.662885290452654295537804271109378500138614475"
+  ],
+  "certified_gain_lower_bound": "23/20",
+  "certified_error_lower_bound_for_every_passive_model": "3/20",
+  "python": "3.13.7"
+}
+[exit code 0; wall time 1.22 s]

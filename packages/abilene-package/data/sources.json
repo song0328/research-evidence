@@ -1,0 +1,18 @@
+{
+  "Abilene.graphml": {
+    "url": "https://raw.githubusercontent.com/sk2/topologyzoo/e278b1bdaafea5dac33883bf9c97401db4cd7347/sources/Abilene.graphml",
+    "sha256": "cfe93d6f1f07d6f0cc8c3d602172bdd25c0db800faf8ca407735fba54060fff9",
+    "bytes": 18332,
+    "description": "Internet Topology Zoo source file for the Abilene research and education network, network date 2005_02 (yEd GraphML, 11 nodes, 14 edges). The file's own Source attribute is http://www.internet2.edu/pubs/200502-IS-AN.pdf.",
+    "provider": "The Internet Topology Zoo (S. Knight, H. X. Nguyen, N. Falkner, R. Bowden, M. Roughan), repository sk2/topologyzoo, commit e278b1bdaafea5dac33883bf9c97401db4cd7347",
+    "licence_note": "No licence file is present in the sk2/topologyzoo repository and no explicit redistribution licence was found on topology-zoo.org; the site asks users to cite the Topology Zoo paper. The file is therefore not redistributed here and is downloaded from the original location by fetch_data.py."
+  },
+  "case14.m": {
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/e000d41c022759efd58d38765ad5c5d8081444f2/data/case14.m",
+    "sha256": "2ffc4e1b734ae6c5e92dbe68b4e36010ed695a4bbcc4d065c74c4fbc39fcf3c1",
+    "bytes": 4597,
+    "description": "MATPOWER case file for the IEEE 14-bus test case, converted by MATPOWER from the IEEE Common Data Format file of the University of Washington Power Systems Test Case Archive.",
+    "provider": "MATPOWER, repository MATPOWER/matpower, commit e000d41c022759efd58d38765ad5c5d8081444f2 (last commit touching data/case14.m at the time of packaging)",
+    "licence_note": "The MATPOWER LICENSE states that the MATPOWER case files are not covered by its BSD licence. The file is therefore not redistributed here and is downloaded from the original location by fetch_data.py. MATPOWER asks that work using its data files cite Zimmerman, Murillo-Sanchez and Thomas (2011)."
+  }
+}

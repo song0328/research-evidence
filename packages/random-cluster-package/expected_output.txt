@@ -1,0 +1,46 @@
+Recorded output, Python 3.13.7, run from a fresh copy of this folder on 11 December 2026.
+Exit statuses are shown in brackets.
+
+$ python -I verify.py
+manifest: 11 files, 0 hash mismatches
+K5: n=5 m=10 subsets=1024 pairs=45 bidegree=(20,10)
+  cells compared=31185 mismatches=0 structural problems=0
+  strict negative pairs=45 zero pairs=0 uncertified pairs=0 (min positive coefficients in a pair=77)
+  covariance identity checks=270 failures=0
+  outcome=certified
+cube: n=8 m=12 subsets=4096 pairs=66 bidegree=(24,16)
+  cells compared=84150 mismatches=0 structural problems=0
+  strict negative pairs=66 zero pairs=0 uncertified pairs=0 (min positive coefficients in a pair=174)
+  covariance identity checks=396 failures=0
+  outcome=certified
+VERDICT: CERTIFIED
+[exit status 0]
+
+$ python -I certify.py --input inputs/K5.json --output my_K5.json
+{"name": "K5", "edge_pairs": 45, "certified": 45, "uncertified": 0, "negative_coefficients": 0}
+[exit status 0]
+$ python -I certify.py --input inputs/cube.json --output my_cube.json
+{"name": "cube", "edge_pairs": 66, "certified": 66, "uncertified": 0, "negative_coefficients": 0}
+[exit status 0]
+$ python -I verify.py --input inputs/cube.json --certificate my_cube.json
+cube: n=8 m=12 subsets=4096 pairs=66 bidegree=(24,16)
+  cells compared=84150 mismatches=0 structural problems=0
+  strict negative pairs=66 zero pairs=0 uncertified pairs=0 (min positive coefficients in a pair=174)
+  covariance identity checks=396 failures=0
+  outcome=certified
+VERDICT: CERTIFIED
+[exit status 0]
+
+$ python -I test_package.py
+PASS test_shipped_K5_accepted
+PASS test_one_difference_cell_changed
+PASS test_zero_cell_made_negative
+PASS test_left_table_changed
+PASS test_pair_removed
+PASS test_certificate_for_other_graph
+PASS test_negative_coefficient_is_only_uncertified
+PASS test_triangle_controls
+PASS test_triangle_closed_form
+PASS test_certify_reproduces_shipped_bytes
+10 tests passed, 0 skipped
+[exit status 0]
