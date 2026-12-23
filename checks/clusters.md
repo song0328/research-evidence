@@ -8,4 +8,4 @@ Restrict the sum to partitions where the endpoints of a marked edge share a clas
 
 Thus S² − ZH > 0 is equivalent to strictly negative covariance. The script enumerates partitions by assigning colors in first-appearance order. It treats the two edge types separately. It substitutes q = t/(1+t) and multiplies by (1+t)^(2n). The resulting polynomial in λ and t has no negative coefficient and at least one strictly positive coefficient for each check. Because t and λ are positive, its value is positive.
 
-Run `python -I clusters.py`. At n = 10 the check visits 115,975 partitions and finds 1,338 and 1,208 positive coefficients for the adjacent and disjoint cases.
+Run [`python -I clusters.py`](clusters.py). At n = 10 the check visits 115,975 partitions and finds 1,338 and 1,208 positive coefficients for the adjacent and disjoint cases.

@@ -2,7 +2,7 @@
 
 ## QR format
 
-Run `python -I format_reads.py`. Use the 32 possible format words for Model 2 and two physical copies of each bit. The format polynomial and mask can be compared with [Nayuki's encoder](https://github.com/nayuki/QR-Code-generator/blob/v1.8.0/java/src/main/java/io/nayuki/qrcodegen/QrCode.java). A read consumes a module. Errors flip any of up to e answers. This model assumes locations are already known.
+Run [`python -I format_reads.py`](format_reads.py). Use the 32 possible format words for Model 2 and two physical copies of each bit. The format polynomial and mask can be compared with [Nayuki's encoder](https://github.com/nayuki/QR-Code-generator/blob/v1.8.0/java/src/main/java/io/nayuki/qrcodegen/QrCode.java). A read consumes a module. Errors flip any of up to e answers. This model assumes locations are already known.
 
 A fixed selection succeeds iff the restricted minimum distance is at least 2e+1. The checker enumerates coordinates chosen at least once and the subset chosen twice. It rejects a partial choice if even every allowable extra read cannot repair a short distance. Failure at one less than the exhibited length excludes all shorter fixed choices by padding.
 
@@ -12,7 +12,7 @@ For any label, different sets of error times give distinct transcripts even in a
 
 ## UCI tables
 
-Run `python -I observations.py` online. The input hashes are pinned in the script.
+Run [`python -I observations.py`](observations.py) online. The input hashes are pinned in the script.
 
 * [Robot Execution Failures](https://archive.ics.uci.edu/dataset/138/robot+execution+failures), LP2. Treat each of 15 time points and six channels as 90 positions. Field 27, then 0 when necessary, costs 52 reads across 47 rows against 94 fixed.
 * [Concrete Slump Test](https://archive.ics.uci.edu/dataset/182/concrete+slump+test). Use only the seven ingredient quantities, with a label for recorded slump ≥ 15 cm. Field 5, then 0 when necessary, costs 109 reads across 103 rows against 206 fixed.
@@ -21,4 +21,4 @@ Indices start at zero. Each individual column has at least one value shared by r
 
 ## Seoul
 
-Run `python -I seoul.py` online. See [GHCN-Daily field definitions](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt) and the [original study](https://neuron-1a6.pages.dev/results/seoul-dry-spell). The digest covers only the 12 precipitation lines for 1975 joined by LF without a trailing newline. Calendar padding is ignored. The two date substitutions are hypothetical.
+Run [`python -I seoul.py`](seoul.py) online. See [GHCN-Daily field definitions](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt) and the [original study](https://neuron-1a6.pages.dev/results/seoul-dry-spell). The digest covers only the 12 precipitation lines for 1975 joined by LF without a trailing newline. Calendar padding is ignored. The two date substitutions are hypothetical.

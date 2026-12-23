@@ -2,7 +2,7 @@
 
 ## Petersen cuts
 
-Run `python -I graphs.py`. Label vertices by the ten two-element subsets of five elements and join disjoint pairs. Normalize the least weight to 1. If all weights are at most 2, strict one-flip optimality forces at least two crossing edges per vertex. The script fixes one vertex's side and checks all 512 cuts. In each of the five surviving cuts every crossing edge has an endpoint of crossing degree three.
+Run [`python -I graphs.py`](graphs.py). Label vertices by the ten two-element subsets of five elements and join disjoint pairs. Normalize the least weight to 1. If all weights are at most 2, strict one-flip optimality forces at least two crossing edges per vertex. The script fixes one vertex's side and checks all 512 cuts. In each of the five surviving cuts every crossing edge has an endpoint of crossing degree three.
 
 Two nonadjacent flips add their individual gains. Flipping both ends of an uncut edge subtracts twice that edge's weight from the sum of gains. For a crossing edge, consider only the four outside edges. The degree-three end loses at least two units. The other loses at least one and gains at most two. No pair improves the cut.
 

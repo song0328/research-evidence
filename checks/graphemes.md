@@ -1,6 +1,6 @@
 # Counting graphemes across chunk boundaries
 
-Run `python -I graphemes.py` with internet access. For offline use, pass a folder containing the four original input files listed in the code, flattened to their base names. Optionally add a text argument after that folder.
+Run [`python -I graphemes.py`](graphemes.py) with internet access. For offline use, pass a folder containing the four original input files listed in the code, flattened to their base names. Optionally add a text argument after that folder.
 
 This implementation follows the default extended grapheme boundaries of [Unicode 17, UAX #29 revision 47](https://www.unicode.org/reports/tr29/tr29-47.html). It applies the familiar idea of composing state machines to text chunks, as motivated by [Xi's discussion of text metrics](https://xi-editor.io/docs/rope_science_02.html). It counts clusters, without computing cursor positions or glyphs.
 

@@ -22,7 +22,7 @@ Record for each player the map taking each round to the family of its block. It 
 
 ## The finite test
 
-Run `python -I golf.py`. For any two distinct positions i,j there are (n−1)(n−2) allowed ordered image pairs after excluding equal images, fixed points and the two-cycle. This equals the number of players, so every allowed slot must be used exactly once. Each row of the exact cover represents an unordered inverse pair. Simultaneously renaming rounds and families lets us fix one row per possible cycle type of the first player. The search chooses a least-populated remaining slot and exhausts all rows covering it, discarding every intersecting row. A branch with an empty slot is impossible.
+Run [`python -I golf.py`](golf.py). For any two distinct positions i,j there are (n−1)(n−2) allowed ordered image pairs after excluding equal images, fixed points and the two-cycle. This equals the number of players, so every allowed slot must be used exactly once. Each row of the exact cover represents an unordered inverse pair. Simultaneously renaming rounds and families lets us fix one row per possible cycle type of the first player. The search chooses a least-populated remaining slot and exhausts all rows covering it, discarding every intersecting row. A branch with an empty slot is impossible.
 
 | Rounds tested | Inverse pairs | Slots | Search nodes after fixing the first pair | Covers |
 |---|---:|---:|---:|---:|

@@ -1,6 +1,6 @@
 # Six independent finite checks
 
-Run `python -I finite.py` using Python 3 without optimization. The checks concern different models.
+Run [`python -I finite.py`](finite.py) using Python 3 without optimization. The checks concern different models.
 
 ## Simultaneous zero forcing
 
