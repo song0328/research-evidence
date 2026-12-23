@@ -20,6 +20,12 @@ Consequently B belongs to exactly one family of k+1 pairwise disjoint blocks fro
 
 Record for each player the map taking each round to the family of its block. It is a permutation as family members are disjoint, and has no fixed point. A block in round i of family j has its partner block in round j. By applying the same fact to that partner block, its family is i. Partners' permutations are thus inverse. A two-cycle would put partners together, so two-cycles are impossible. Two distinct permutations agree in at most one position.
 
+## Prior nonexistence result
+
+The permutation obstruction is already known. See Adriaensen, Bamberg and Williford, [On configurations that are nearly generalised polygons](https://arxiv.org/abs/2611.17855v1), §2.3, Proposition 2.13 and Corollary 2.9 (13 November 2026).
+
+Set s = n − 1, so the cases here are s = 6 and 7. There are s(s − 1) permutations. Each is paired with its inverse, fixes no point or unordered pair, and agrees once with every other permutation except its inverse because non-partners meet exactly once. This is a sharply deranged family in the paper's terminology. Its existence would give a regular antipodal plane of order s, ruled out for both orders. The schedule reduction above applies this obstruction. The computation below provides an independent finite check of the two instances.
+
 ## The finite test
 
 Run [`python -I golf.py`](golf.py). For any two distinct positions i,j there are (n−1)(n−2) allowed ordered image pairs after excluding equal images, fixed points and the two-cycle. This equals the number of players, so every allowed slot must be used exactly once. Each row of the exact cover represents an unordered inverse pair. Simultaneously renaming rounds and families lets us fix one row per possible cycle type of the first player. The search chooses a least-populated remaining slot and exhausts all rows covering it, discarding every intersecting row. A branch with an empty slot is impossible.
