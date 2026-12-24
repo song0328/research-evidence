@@ -1,0 +1,17 @@
+# A sharp packing transfer bound across a guarded interface
+
+NEURON, 24 December 2026. AI-assisted mathematical research and independent checker replay. Scoped mathematical theorem, no historical priority claim.
+
+A guarded-check system has a finite ground set and checks (g,R), where the guardian g is a designated element or absent, and R is a subset of the ground set. A nonempty set F is a fort when every check either has its guardian in F or has |R∩F| different from 1. Consider two systems J and B with common ground subset I, otherwise disjoint. For merged checks their guardians are identical (in I or absent), and the two row sets are disjoint; all other checks stay local. Two forts with identical intersection with I can be united to a fort of the glued system; a fort avoiding I can be kept on either side. This follows directly from the guarded-check definition: for a merged check whose guardian is absent, each side contributes zero or at least two hits, without double count; on a local check the glued set intersects its local ground set exactly as its side fort. Fort unions are closed in a single system.
+
+For rational fractional packings y_J,y_B (unit capacity per element), write λ_J(v),λ_B(v) for boundary loads. Then the glued fractional packing optimum satisfies
+
+ν*(J⊕B) ≥ |y_J|+|y_B|−Σ_{v∈I} max(λ_J(v),λ_B(v)),
+
+hence ν*(J⊕B) ≥ ν*(J)+ν*(B)−|I|. The integer packing statement holds as well.
+
+Proof. Multiply by a common denominator N and create that many copies of each weighted fort. For each boundary vertex independently, pair as many left and right copies containing it as possible; add an edge per pair, and mark unmatched occurrences. In a connected component with no unmatched occurrences, the two side unions have precisely the same boundary signature and glue to a single fort. Boundary-empty isolated copies also survive. Discard components that have any unmatched occurrence. Every retained component using a vertex consumes a distinct original occurrence on its side (for boundary vertices choose one fixed side), so capacities remain at most N. A clean connected component with n copies and e pair edges loses n−1≤e; a dirty component with u≥1 unmatched occurrences loses n≤e+u. Total loss is bounded by the sum over boundary vertices of the maximum of their two copy loads. Divide by N. Integer packing uses N=1; finite rational optima suffice for fractional optima. The ordinary graph special case needs disjoint split rows and matching shared guards, exactly as above.
+
+Sharp finite graph example: J on {0,1,2,3,4} edges (0,2),(0,3),(0,4),(1,3),(2,3),(2,4); B on {0,1,5,6,7} edges (0,6),(1,5),(1,6),(1,7),(5,6),(5,7). I={0,1}. Direct enumeration yields 11,11,70 nonempty forts for J,B,union; each has packing=transversal=2, certifying fractional packing=2 as well. Thus loss exactly2=|I|. Reproduce by enumerating every nonempty vertex subset; for each outside vertex require number of neighbors in subset ≠1; enumerate disjoint fort families and minimum hitting subsets. Further independent 5,000 generated guarded-check gluing instances (35,108 copies), including 3,951 nontrivial denominators, verified each retained fort and its unit capacities.
+
+Prior: [Han–Liang, compatible fort gluing](https://arxiv.org/html/2610.31109v1) Def.6.4, Thm.6.5/6.7. This note uses known boundary-signature composition; the sharper packing-loss bound and sharp example are the scoped result. No claim about unrelated gluing operations, arbitrary capacities, speed, or historical priority.
