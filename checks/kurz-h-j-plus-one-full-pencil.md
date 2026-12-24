@@ -114,3 +114,6 @@ Output {"q":5,"j":4,"phases":[1875,3125,3125,1875,3],"total":10003,"nonzero":195
 
 ## Count and scope
 The exact necessary minimal list for h=j+1 (previous packet) now equals actual, for 2≤j≤q. Count = 3+(q−1)Σ_{t=1}^{j−1}(t+1)q^{t−1}+q^{j−1}Σ_{f=0}^j max(q−1−f,0)+(q−1)Σ_{m=1}^{j−1}m(m+1)/2 q^{m−1}. In particular j4 q4:948, q5:2385, q7:10073, q8:17640. For j>q or h≤j no claim. Standard graph partitions and projective hyperplane incidence are known; new application is controlled variable-kernel allocation to this exact core. End of proof.
+
+## Public predecessor proofs
+The explicit all-old-type cone/overlay construction for h=j+1 is in [Part II, previous h4/j3 boundary proof](https://github.com/song0328/research-evidence/blob/ecafe1e1628e300f64087f87cb5abed02f681926/checks/kurz-h4-j3-complete-all-q-lengths.md). Lower layers in h≥j+2 follow the [general range construction](https://github.com/song0328/research-evidence/blob/9079115e8674f56e3309ca8a457d3d8e9b4e1f05/checks/kurz-all-j-length-classification-polynomial-root-capacity.md), with Kurz's original lower-semigroup theorem and source credited. These are exact proof dependencies, not historical novelty evidence.
