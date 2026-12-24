@@ -1,0 +1,45 @@
+# Complete j=5 length classification for all prime powers q≥5, h≥7
+
+[Source Kurz arXiv:2611.41770v2](https://arxiv.org/html/2611.41770v2). Use all-h nonmaximal and nilpotent/trace construction from the [j4 all-h proof](./kurz-j4-all-h-saturated-completion.md), and all-j maximal-boundary [construction](./kurz-j4-h6-all-q-complete-cone-overlay.md). Source Cor5.18 minimality except equality boundary; source known redundancy credited, uniqueness shown here. Root 70,158 independent arithmetic cases and 488,250 exact GF5 projective point loads, no mismatch; no priority certified.
+
+## All-j algebra interface (restate for j5)
+h≥j+3,t=h−j−2,c=h−2=t+j,Q=q^j,Δ=q^{h+j}. Source digits c0=b≥1, α_i=q−1−c_i, ρ=Σ c_iq^i. The frozen nilpotent rank j+1 D packet uses A=GF(q^{h−1}), B1 dimt, B2 dimj+1, projection π, complementary parameter subspace T dimj+1; N_a²=0. Every p∈T yields one family of exterior graphs via uI+N_a invertible, j repeats, total jΔ h-spaces; each nonzero dual B2 frequency uniquely identifies p+s1 through field pairing. This yields central H* dim2h−2, H0 codim j+1, R=P0 dimt and nested P_i dimt+i. Using ordinary MRD outer F_i outside H_i for all digits, residual c-space target
+λ=Lχ_H*+jQχ_H0+[(q−b)Δ−jΔ/q+bQ]χ_R+Σ_{i≥1}(α_iΔ+c_iQ)χ_P_i,
+L=(q−b)(Q−1)+Σα_i(Q−q^i).
+Full derivation and geometry in frozen j4 note apply arbitrary j. Quotient X=H*/H0 dimj+1. Fixed outer d=j−i units (P_i kernel lifted graphs) consume high coefficients using counts F0=(q(q−b)−j)Q and F_i=α_i q^{j+1+i}. Variable units only d=j and d=j−1, ordinary MRD graph partitions outside B0dimc+1 and B1dimc respectively; choose B0⊂H0 containing all flags, B1⊂B0. No small-d variable unit used.
+
+For i≥1 take α_i full scalar orbits of d-spaces each weighted q^i (covers α_i(Q−q^i), consumes all but α_i q^i fixed units). Set raw=Σα_i[i]_q, K=0 if raw0 else1 (raw≤[j]−j), a=K[j]−raw≥0. Add y1=q a variable d=j−1 units. Extra lower units grouped as E_i=α_i+1[i=1]a subspaces each weighted q^i. Their annihilator dims i+1 in X*. For K1, E1=[j]−Σ_{i≥2} E_i[i], E_i=α_i≤q−1 for i≥2. Needed quotient hyperplane normal multiplicity (q−b)(q−1)+K−extra annihilator load (Fourier count derived exactly in prior note; Σ E_i(q^i−1)=K(Q−1)). For K1 constant at least q; thus it suffices to geometrically realize extra annihilator spaces with point load≤q. K0 no extras.
+
+## New j5 bounded-load lemma (X* dimension6)
+Split X*=A4⊕B2. Let E4 hyperplanes (dim5) be distinct members of pencil through A, i.e. A plus selected lines of B. Each point outside A in ≤1 E4. Choose a Desarguesian 2-spread of A4, reserve one spread member L0 and choose complement N dim2 to L0 in A (e.g. different spread member). Let E3 spaces of dim4 be L_i⊕B, where L_i are distinct spread members not L0. Each point outside B in ≤1 E3; on A, its intersections are the L_i. Construct E2 spaces dim3 as M_i⊕Γ_i where M_i distinct lines of L0, Γ_i graph over B into N of multiplication by distinct nonzero scalars t_i in GF(q²), identifying B,N with the field. All counts ≤q−1 ensure choices. Each E2 avoids B (nonzero scalar map injective) and meets A only along M_i, hence disjoint from every L_i inside A. Two E2 have zero intersection: a nonzero B coordinate would force difference of scalar maps (invertible) in N to lie in M_i+M_j⊂L0, impossible; zero B coordinate would force common vector of distinct M_i, impossible. Therefore E2 point multiplicity≤1.
+
+Lifted line MRD partition of X* outside A consists q⁴ pairwise disjoint lines, includes B (zero graph). If E4≥1, E1≤[5]−[4]=q⁴; choose any E1 of these lines, omitting B when E3≥1 (then E1≤q⁴−[3]≤q⁴−1). If E4=0, choose E1 lines in at most two copies of q⁴−1 graph lines excluding B, capacity 2(q⁴−1)≥[5] for q≥5. Every E1 avoids A. On A, extra load ≤E4+1≤q because E2 M_i and E3 L_i pairwise disjoint. On B, E2 absent; E3≤q−1, E4≤1, E1 omitted whenever E3>0, hence ≤q. Outside A and B, if E4>0 each of E1/E2/E3/E4 contributes at most1, total≤4; if E4=0, E1 at most2, E2/E3 at most1, total≤4. Thus max load≤q for every q≥5, all E counts. This is genuine dimension6 construction beyond old dimension5; it does not extend to j6 simply because 3-dimensional intersections inside A5 cannot be pairwise disjoint.
+
+## Completion of proof with prior algebra (all explicit)
+Hyperplane normal multiplicities nonnegative, give exact quotient completion. Number hyperplane units m_hyp=(q−b)(q^{j+1}−1)−Σ E_i q^i[j−i]/[j]. Mark F0 fixed; remainder y0=jQ−N0−a, N0=q−b+Σα_i−K>0. Nonnegative y0 because equivalently y0=jQ−(q−b)+K−ΣE_i, Σ E_i≤[j]. Extra y1=q a variable d=j−1 as above. Thus all fixed/variable units valid, residual inside H0:
+N0 Qχ_H0 + y0χ_B0 + y1χ_B1 + Σ_{i=0}^{j−1} c_iQχ_P_i.
+Remove y1 B1 c-spaces. Trace packet H0=P1_dim(t+1)⊕Y_c; identify P1 codim j−1 in GF(q^c), Θ complement. All nonzero field scalars z graph {(x,z(x+θ))}; gives q^{j−1}χ_H0−q^{j−1}χ_P1−χ_Y. Take qN0 repeats plus qN0 copies Y, leaves local B0 coefficient y0 and C_i=c_iQ except C1=(c1+N0)Q. Exact identity (q−1)y0=Σ (C_i/Q)(Q−q^i), so uniform dual hyperplane normal coefficient0, remaining flag weights C_i/q^{j−i} integral nonnegative. Proof: RHS=(j(q−1)+1−K)Q−ρ−qN0; equality follows (q−1)a=(K−1)Q+ρ+N0 by raw definition. Thus actual c-space partition in B0. Restore all quotient units, annihilate central partition and restore original ordinary exterior MRD and nilpotent D graphs; Lemmas5.3,4.2 imply faithful divisible code of source length (jq+1)Δ+ρ+jq^{j+1}.
+
+## Analytical source boundary minimum generators for every j=q,h=j+2
+Theorem5.17 Eq4 remains valid and Cor5.18 proof generation portion lines4988–5029 uses only Eq4 and induction, so G generates also at this boundary. Source Remark E.1 noted one redundancy and exact q2/q3 finite census. We prove uniqueness generally. Source irreducibility proof lines5030–5065 carries unchanged except for top-layer i0,f=j=q where residue ρx=q^h+u may exceed q^h; all lower layers reduce to j−1 strict Cor5.18, including lower-layer candidates potentially decomposed into two nondivisible residues (their sum ρx<q^h, source argument forces no nondivisible summand). For hypothetical decomposition of exceptional x=y+z, no-carry argument source gives ρy+ρz=ρx and ky+kz=q²+1, positive ky,kz. Since ρx nondiv q, choose ρy nondiv q. If ρy<q^h, source Eq4 gives ky≥q²+1, impossible. Hence ρy=q^h+v with 1≤v≤u<q^j and q∤v. Eq4 penalty zero (floor ρy/q^{j+1}=q), and κ= floor(q²+(v−1)/q^j−v/Δ)+1 equals q² for v1, q²+1 for v≥2. Thus v1, ky=q², kz=1, ρz=u−1. If u>1, 0<ρz<q^j, Eq4 penalty at least q because v_qρz≤j−1 and floor(ρz/q^{j+1})=0; kz≥q+1 impossible. Hence only u1, y=q^{2h}+q^h+1=gpg, z=Δ. This is unique redundant element. For q5,j5,h7 source formula gives 17971 distinct G, true minimal17970; redundancy x=Δ+gpg. No q5 17k×17k sweep needed. For q>5 boundary source Cor5.18 already strict minimality. For h≥8 all q≥5 within strict range. Lower j≤4 frozen complete, so entire j5 semigroup follows.
+
+## Independent actual GF5 checks (new geometry, no j4 rerun)
+Outer quotient X* dim6, all 3906 projective points normalized first nonzero coordinate1. GF25 primitive lower mask7 (base5), GF625 mask37. Actual E3 spread graph lines in A4=GF25², L0 horizontal, N vertical; actual E2 graphs B→N with field scalars and M distinct lines L0. E1 lifted line partition via GF625 graph t and X*t. For each extra subspace enumerate actual span (rank cardinality verified), point loads; independently primal annihilator incidence weighted q^i plus all hyperplane normals; compare every actual point target L0. Outputs:
+```
+digits | E1,E2,E3,E4 | K,a | maxload | neg | hyperplanes | F0,y0,y1,N0 | mismatch
+44000|9,4,4,4|1,9|5|0|15604|0,15604,45,12|0
+44040|133,4,0,4|1,133|5|0|15484|0,15484,665,8|0
+44004|633,4,4,0|1,633|4|0|14984|0,14984,3165,8|0
+40444|781,0,0,0|1,777|2|0|14844|0,14844,3885,4|0
+44443|625,0,0,1|1,625|2|0|14999|0,14999,3125,1|0
+10000|9,4,4,4|1,5|5|0|62476|46875,15601,25,19|0
+```
+Nilpotent pairing h8 actual GF(5^7), primitive mask17, cycle78124, choose 12 distinct nonzero v_2 (six basis, dense, other distinct selected values), evaluate actual functional coordinate vector v_2·π(e_i p) for all78125 p each. 937500 mappings, every functional unique, mismatch0. The full all-v argument is nondegenerate field multiplication, not inferred from sample.
+
+Trace packet h8 GF(5^6), primitive mask7, cycle15624, P1 dim2 and Θ dim4. For x=0,1,24 fixed, enumerate all nonzero z, all625 θ, each9,765,000 actual graph incidences. At y≠0 target624 for x0,625 for x≠0; at y0 exactly15624 for x0 (zero vector included in this fiber calculation),0 for x≠0. All mismatch0. No full trace H0 sweep claimed.
+
+Local B0dim7 in h8, all19531 projective normals and points via exact GF5 dot product, weighted real hyperplanes:
+digits44000 y0=15604, C=(12500,50000,0,0,0), actual=expected count78104 mismatch0.
+digits40444 y0=14844,C=(12500,12500,12500,12500,12500), actual=expected count77344 mismatch0.
+These actual geometry checks are not full ambient word enumeration. All assumptions and scopes explicit. No publication/remote write/contact.
+
