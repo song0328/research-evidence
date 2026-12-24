@@ -1,5 +1,9 @@
 # Root-independent construction audit: two missing faithful 256-divisible additive codes
 
+## Correction / prior consequence (2026-12-24 14:37 KST)
+Although the paper labels 1297 and 1299 open, its own Theorem 5.13 already implies their existence by restriction of scalars. With q=4 and h=3, its faithful additive code has alphabet F_(4^3)=F64, divisibility 4^4=256 and length 4^5+4^4+4^2+c=1296+c; c=1,3 gives 1297,1299. Such an F4-linear code is automatically F2-linear and its full coordinate image, Hamming weights and divisibility do not change. The source definition in Section 2 does not require the largest scalar field. Hence no novelty claim for bare existence or for closing this parameter by new existence: it is a consequence of prior published theorem. The explicit norm packing and independently verified alternative constructions below remain valid; they should be interpreted as alternative proof/construction, not the first proof of these lengths. The odd h=7 case (lengths2577 and2579) is not implied by this F4 restriction and was separately constructed. Source: https://arxiv.org/pdf/2611.41770, Sections 2 and Theorem 5.13, pp.23–24.
+
+
 Primary source Sascha Kurz, Divisible additive codes, arXiv:2611.41770v2 (revised 2026-12-04), https://arxiv.org/abs/2611.41770v2. The paper's Open problems (p.2), Subsection 5.3 (p.29), and Proposition B.6 discussion (p.51) explicitly identify lengths 1297 and 1299 for q=2, h=6, Delta=256 as open. No identical solution located in targeted search; priority not guaranteed. Corollary 5.18 formula applied with q=2,h=6,j=2 gives base lengths {256,260,770,778,1281,1283,1289,1291,1297,1299,4161}; Subsec5.3 states only the two questioned lengths are unrealized. These witnesses combined with the source's necessary classification and its remaining constructions settle this fixed parameter, not the full paper's open questions.
 
 ## Independent verification
