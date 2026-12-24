@@ -1,4 +1,4 @@
-# Generic Gröbner maximal support for three variables with least degree 2 or 3
+# Generic Gröbner maximal support for degrees (2,b,d) and (3,b,d), all 3≤b≤d
 
 The scoped characteristic-zero result treats (2,b,d), 3≤b≤d, and (3,b,d), 3≤b≤d for generic complete intersections with degree reverse lexicographic order. For source Conjecture 4.9 see [Kling, Lundqvist, Mohammadi, Orth, arXiv:2612.36742v1](https://arxiv.org/html/2612.36742v1). Known generic ARlex and determinantal method credited; maximal support is different from initial ideal shape. Historical priority unconfirmed; not least degree≥4, not n≥4. Proofs use common nonzero minors, exact conic/cusp evaluation and coupled-coordinate noncancellation. Independently audited finite direct dense-matrix checks 312 and 1,168 tail coefficients; author controls also below. Strong same-information direct algebra capable; no model causal claim.
 
