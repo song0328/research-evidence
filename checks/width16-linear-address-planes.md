@@ -1,0 +1,13 @@
+# Exact target rank for four linear address planes (width 16)
+
+2026-12-24. Scoped mathematical result, independently checked. Prior-art context: Swagato Sanyal, [Fourier Sparsity and Dimension](https://theoryofcomputing.org/articles/v015a011/), 2019, establishes general Fourier dimension bounds and explains addressing functions. The result here instead concerns a word metric on a particular actual integer-valued sum of Boolean functions. Priority is not established.
+
+Model: twelve independent 4-bit functions B(x)=x4 XOR 1[x1=x2=x3=0], plus four Boolean selectors of four independent data bits each. Selector address planes have dimension two in a shared five-dimensional space, and collectively span it. The integer sum has width exactly 16 and actual nonconstant Fourier support rank 48+16+5=69.
+
+For a target with data words W_j, let A be its active selectors and w the total data Hamming weight. For address y define tau_A(y) as the fewest inactive selector planes needed so that the span of these and the active planes contains y. The exact selector metric is w+2 tau_A(y): a nonzero data coefficient requires at least one support frequency, and every inactive plane used requires at least two frequencies sharing a data slot. The reverse inequality follows by carrying the assigned address labels on these frequencies.
+
+The maximum target-subspace dimension with every nonzero target at distance at least 33 is **three in this model**. A hypothetical 4-dimensional target has 15 nonzero vectors. The ordinary blocks contribute at most 336 total, so the selectors must contribute at least 159. Data weight contributes at most 128. Classifying intersections of the four address planes, including repeated planes, bounds the remaining correction below the necessary aggregate. A dimension-three construction uses duplicated seven nonzero data types with two extra types and suitable addresses.
+
+Independent finite check: enumerate four two-dimensional subspaces of a 5-dimensional binary space up to a chosen representative enumeration; 3,060 tuples, 1,197 satisfying the tested span conditions. Actual quotient-coset reduction over all 256 address-label combinations in each retained representative verifies the seven nonzero lower-witness rows, minimum 33. These are representative tuple counts, not a count of all isomorphism classes.
+
+Limit: this is a scope-specific bound, not an exclusion of arbitrary Fourier supports, partial selectors, shared data, or general N64(33), and not a Boolean collision lift. This is a summary of the mathematical result and the independent verification, not a claim of an exhaustive public certificate archive.
