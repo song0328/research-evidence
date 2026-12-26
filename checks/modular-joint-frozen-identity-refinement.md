@@ -1,0 +1,9 @@
+# Joint-output refinement for a frozen-value identity in a modular abstraction
+
+Reference: [LLVM 18.1.7 LangRef, freeze](https://releases.llvm.org/18.1.7/docs/LangRef.html#freeze-instruction). Reusing the same frozen value constrains its occurrences to agree; independently frozen values can differ. Model only flag-free straight-line affine outputs over R=Z/(2^w), with independent full-domain frozen identities and no other memory, poison, undefined behaviour or flags.
+
+Source output b+Aξ has possible set b+im(A). Splitting a variable into independent copies with columns summing to its old column gives a target matrix B with im(A)⊆im(B). The transformed program refines the source exactly when im(B)⊆im(A), equivalently every B column lies in im(A), equivalently there exists T over R with B=A T. In this particular splitting operation the opposite inclusion already holds, so equality follows. A one-dimensional example is the familiar modular even output 2x; separate independent x1+x2 introduces odd values. This does not justify arbitrary compiler transformations.
+
+Construct a second, independent frozen identity y. Source scalar output 2x+y ranges over all residues; after splitting x, x1+x2+y has the same scalar range. But the joint source outputs (2x+y,y) satisfy z−y even, whereas target (x1+x2+y,y) need not. In width4 enumeration, both scalar ranges have 16 values, source joint range 128 and target joint range 256; the tuple (1,0) is an exact forbidden source outcome. This example shows why joint output constraints cannot be inferred from one scalar's range, not a claim of a flaw in a deployed compiler.
+
+The exact finite module image inclusion is classical; state-of-the-art source-aware validation such as [Alive2](https://web.ist.utl.pt/nuno.lopes/pubs/alive2-pldi21.pdf) addresses refinement. No actual Alive2 run, security exploit, deployed flaw, runtime or AI-causal advantage is claimed.
