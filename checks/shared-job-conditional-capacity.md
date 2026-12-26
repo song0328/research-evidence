@@ -1,0 +1,11 @@
+# Conditional composition with shared job identities
+
+**Scope.** Finite overlapping subproblems built from the published OR-Library generalized-assignment data, not the original benchmark's full optimization or an operational deployment.
+
+For fixed ordered shared-job route sigma, form the nonshared resource fronts in the two complementary local problems. A joint solution exists exactly when the shared assignments are identical and the sum of both nonshared loads plus the shared load is within every common capacity. With inclusive local load vectors, subtract the shared load once, and take Pareto minima only within the same sigma. Nonshared coupling must be retained before projection rather than assumed absent.
+
+From the c515-4 resource matrix, the constructed overlap shares job 3 at a fixed route consuming (18,0) on two hubs. Inclusive local fronts {(18,11),(36,0)} and {(18,5),(27,0)} combine into {(18,16),(27,11),(36,5),(45,0)}. At first-hub cap 39, the smallest second-hub load is 5. Double-counting the shared job yields 16 instead. Using incompatible local routes and merely subtracting a shared quantity is also unsound. A direct enumeration of 6,561 distinct assignments gave 155 feasible under all original capacities and the same frontier.
+
+A second constructed overlap uses jobs 13 and 14 with hub-1 loads 15,19, hub-2 loads 21,25, and alternative private loads 13,13. On capacities (39,36,37), exactly three common shared routes survive with representative combined loads (34,0,31),(15,25,31),(19,21,31). A pair of separate marginal route tests falsely admits an incompatible pair. Even identical routes can fail global capacity: inclusive loads (19,0,33) and (19,0,24) minus (19,0,13) once give (19,0,44)>37. Therefore both joint identities and full overlapping capacity coordinates matter.
+
+Source: [OR-Library GAP data](https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/gap1.txt) and [problem description](https://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html). Conditional enumeration/Pareto composition are established methods. Data-derived overlap and imposed protective route are constructed; direct enumeration ties, no new speed, priority, causal or full-benchmark claim.
