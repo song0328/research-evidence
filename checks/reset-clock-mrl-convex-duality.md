@@ -1,0 +1,26 @@
+# Exact mean-residual-life and convex-order duals for renewal reset exit labels
+
+Scope: mathematical renewal model with independent positive finite-mean clocks; exit time and exit label have any joint law on positive discrete times or positive real times. This is not a real-world reset controller or optimal-time result. Historical priority and peer review are not claimed.
+
+Primary problem: Tony Newton and Juan Antonio Vega Coso, *Stochastic Orders of the Exit Pair and the Monotone Response to Resetting*, [arXiv:2611.01756v1](https://arxiv.org/html/2611.01756v1), November 2026, §10.3 item 2. Their §3 handles hazard/likelihood-ratio clocks; Proposition 3.7 shows a limitation for ordinary stochastic order. Standard stop-loss and convex-order identities are used below, not claimed as new.
+
+## Setting
+Let ν be the finite positive measure for the chosen exit label and m the law of T, with 0≤ν≤m, m(total)=1 and π=ν(total). Set B(t)=ν((0,t]), D(t)=m((0,t]), q(t)=B(t)/D(t) when D(t)>0. For a positive independent clock R with E D(R)>0, its renewal response is
+Q(R)=E B(R)/E D(R).
+Neutrality ν=πm is precisely independence of time and label.
+
+## Mean residual life
+For discrete clocks on positive integers define H_R(k)=E(R−k)_+. Survival P(R≥n)=H_R(n−1)−H_R(n). Hence decreasing H_1/H_2 certifies R1≤mrl R2 wherever defined. Suppose Q(R1)≥Q(R2) for every admissible pair of this order.
+
+For each k≥1 let R2 put masses δ at k and 1−δ at r>k, choosing r with D(r)>0; for k=0 use deterministic r. Write H=H_R2. Set H1(t)=H(t)(1−ε1[t>k]). For small ε>0 this is convex, nonincreasing and nonnegative: the only possibly negative new second difference is at k, where the original mass δ absorbs εH(k+1); at k+1 the correction is nonnegative. Normalize the first difference at zero to one (needed at k=0 only). It is then a valid stop-loss sequence, with decreasing ratio to H. Normalization cancels in Q. Let K(t)=H(t)1[t≤k]. Because H1=(1−ε)H+εK, the assumed response inequality is equivalent to the cross determinant for the weights derived from K and H being nonnegative. Let δ tend to zero. The resulting inequality is
+[B(k)+(r−k)ν({k+1})]D(r) ≥ [D(k)+(r−k)m({k+1})]B(r).
+After division by r−k and r→∞, obtain ν({k+1})≥πm({k+1}) for every k≥0. Summation forces equality. Conversely neutrality gives every Q=π. Exchanging labels proves the same conclusion for the reverse orientation.
+
+For positive continuous clock times, choose arbitrary smooth nonnegative ψ with compact support inside (a,b)⊂(0,∞), normalized to integral one, and φ(t)=∫₀ᵗψ. Let R2 be the mixture of deterministic r>b and positive uniform density on [a,b]. For sufficiently small ε, H1=(1−εφ)H2 is a valid stop-loss function: its curvature is nonnegative because H2 has strictly positive curvature on the support of ψ and both functions coincide up to positive constant scaling outside that support. The derivative at zero remains −1, the mean unchanged, and the ratio is decreasing. The survival weight difference is linear in W=(1−φ)P(R2≥t)+ψ(t)H2(t), using the left derivative so that exit at the deadline is included. The same determinant argument, first shrinking the uniform mixture weight to zero, then dividing by r and taking r→∞, shows ∫ψ d(ν−πm)≥0 for every such test. A signed measure of total zero that is nonnegative against all nonnegative smooth compact tests vanishes. Thus both universal directions hold only at neutrality, even for equal-mean ordered clocks.
+
+## Convex order
+For all finite-mean admissible R1≤cx R2, the inequality Q(R1)≥Q(R2) holds **if and only if** every f_u(t)=B(t)−q(u)D(t), for admissible deterministic u, is concave on clock times (discrete second differences or ordinary concavity). Necessity: mix a mass 1−ε at u with ε at an interior t; spread that ε to x< t< y preserving its mean. The resulting convex-order comparison gives the concavity inequality for B−Q(R1)D; let ε→0. Sufficiency: Q(R1) is a D-weighted average of q(u), so B−Q(R1)D is concave, and its expectation decreases in convex order from zero. Division by the positive denominator gives the required inequality.
+
+For positive real times, letting u→∞ makes B−πD concave, bounded, with limit zero both at 0+ and infinity. A bounded concave function on an unbounded positive interval cannot strictly decrease, hence it is zero. Thus the continuous convex order has only neutral universal responses. For a discrete nonneutral pair, the criterion reduces to two endpoint levels: m({1})>0 and q(1)<π; for every n≥2 the two sequences ν({n})−πm({n}) and ν({n})−q(1)m({n}) must be nonnegative and nonincreasing. To see necessity, apply bounded concavity to B−πD, giving nonnegative nonincreasing increments and q(n) increasing from q(1) to π. At u=1 obtain the other sequence condition. Conversely the two endpoint concavity tests guarantee all intermediate q-level tests by linearity. A discrete nonneutral positive control has m({1})=m({2})=1/2, ν({2})=1/2, ν({1})=0; Q(R)=P(R≥2)/(1+P(R≥2)). The indicator of R≥2 is concave on positive integers but not on positive real times.
+
+This result addresses the stated exit-label duality, not arbitrary clock optimization, physical reset performance or an exhaustive literature-priority claim.
