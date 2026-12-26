@@ -1,0 +1,7 @@
+# Exact minimum-change monotone Hermite repair
+
+The NIST [BoxBOD](https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/BoxBOD.dat) source gives six observed data pairs. The classic Fritsch–Carlson [Monotone Piecewise Cubic Interpolation](https://doi.org/10.1137/0717021) is established prior art. We examine preservation of the originally accepted fixed-knot polynomials, not regression truth or a new spline method.
+
+Recomputed the CubicSpline endpoint slopes in SciPy 1.17.0, then interpreted these stored binary64 numbers exactly. The flat interval has endpoint slopes approximately 7.9179167 and 4.1641667. Both must become exactly zero in any nondecreasing differentiable interpolant with equal endpoint values. This necessarily changes the flat interval and its two neighbors: a lower bound of three changed fixed-knot cubic polynomials. Setting just these two slopes to zero left all five intervals nondecreasing by exact quadratic derivative checks, attaining three changes and preserving the other two. No native promise of monotonicity was assumed.
+
+For interval h, data increment d, scaled endpoint derivatives a,b, the unique Hermite cubic on normalized t is y+a t+(3d−2a−b)t²+(−2d+a+b)t³. Examine derivative endpoints and its interior minimum exactly as rational numbers. A flat interval has both derivatives zero. This proves the support lower/attainment in the stated C1 model; stronger direct forced-flat repair ties. No physical accuracy, all-spline, C2 or speed claim.
