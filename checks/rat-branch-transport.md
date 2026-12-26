@@ -1,0 +1,13 @@
+# Signed LRAT branch transport on a held-out ACL2 proof
+
+## Result
+Three restricted branches 2.45–3.02× same-route local re-elaboration; fourth blocked.
+
+## Source and scope
+Primary/relevant source: https://arxiv.org/abs/1612.02353
+
+Existing LRAT proof principles; same route comparison, not overall solver/native checker. This is a scoped research result; historical priority has not been established. Not peer reviewed.
+
+## Proof and reproducible evidence
+Strict source signed LRAT, α omit satisfied clauses/remove false literals, compact IDs and retain deletion timeline. RUP surviving clause: seed α+negated remaining clause, follow original ordered hints, omit satisfied rows, truncate conflict; stronger assignment cannot turn unit to multi-unassigned. Refuse invalid/no conflict. RAT pivot unassigned: all retained opposite-pivot candidates originate original complete list, independently replay common prefix+local original hints on each negated surviving resolvent; tautology empty block, else explicit conflict. Emit full negative blocks; if prefix already conflicts for C emit RUP. Vacuous RAT strict format refuses; pivot forced false without verified RUP repair abstain. Alternative pivot only explicit all-resolvent RUP or tautology, final strict replay. Tiny nonclosure F={¬p∨q,q}, C=p is RAT, restriction p=false makes C empty in satisfiable {q}. Source actual public ACL2 https://github.com/acl2/acl2/tree/1b00e83dc6c29d794f66e3693b8c42857a6749ba/books/projects/sat/lrat/tests, uuf-100-1.cnf/.lrat blobs22cca9a0188921ac7bada6f396325e1e275a8dcd / 962f832249210629847172290a8fb2a1b5eb994e sizes5272/45346. 319 adds,303 RUP,16 RAT,124 negative blocks,206 deletes. Prechoose ±1 smallest nonpivot, ±15 smallest abs pivot. Direct baseline same restricted event route, fresh occurrence/event-queue UCP RUP/RAT. Source/output strict validation and 7 alternating runs; independent dictionary signed checker. Root +1 filter63.007ms/27843B/202 adds10 RAT vs154.385ms/33129B/202/7; −1 74.934ms/38236B/245/13 vs226.142ms/48651B/245/8; +15 84.862ms/46353B/316/12 vs253.311ms/58447B/316/9. −15 source708 pivot15 fixed false, clause=(6,29,−36,−40,46,−63,−99) after restriction; direct UCP fails; all alt pivots first failed candidates source IDs30,219,71,61,217,86,80, independently naive UCP; later710 uses708. Other routes may work. Source SHA256 f1e0fda57c061c26f22cfb4688b89ae8a1fc736ea2df7d8533f8416f54592b4a. Outputs +1 1ec9744c31743c8dfe06cf092e38f5ff670464346c9559699ae507b49ee1f6ed; −1 35bcba36c430652110230e9a8b5be767966e1448c636b957f6a0f7a3c206cdf2; +15 a643ae8beb47cab53fad99c1ba21e9b96df895622ba79e43531f059f1db74868, exact bytes require matching ID formatting. Prior https://arxiv.org/abs/1909.00520, proof calculus not new, no whole solver speed.
+
