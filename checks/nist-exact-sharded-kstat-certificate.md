@@ -1,0 +1,16 @@
+# Exact mergeable k-statistics certificates on measured public inputs
+
+## Scope and prior work
+This is a scoped numerical validation, not a discovery of parallel moment formulas. See Philippe Pébay, [Formulas for robust, one-pass parallel computation of covariances and arbitrary-order statistical moments](https://www.sandia.gov/research/publications/details/formulas-for-robust-one-pass-parallel-computation-of-covariances-and-arbitr-2008-09-01/) (2008), and the historical [SciPy integer overflow report #27002](https://github.com/scipy/scipy/issues/27002). The comparison used SciPy 1.17.0 / NumPy 2.3.5; no claim about a later version or an upstream fix.
+
+## Certificate
+For a nonempty shard of integer samples let a=min(x), n=count, and S_j=sum((x-a)^j) for j=1..4, with S_0=n. For any target origin b, its moments are T_j=sum_{i=0}^j binom(j,i)(a-b)^(j-i) S_i. Merge two summaries by choosing b=min(a_1,a_2), then adding their T_j coordinatewise. Binomial expansion shows the merged summary is precisely that of the combined multiset, including its minimum and count. Thus the operation is associative and commutative. Use exact rational arithmetic to obtain central moment sums M_j=sum((x-mean)^j). For n>=4, k_1=mean, k_2=M_2/(n-1), k_3=n*M_3/((n-1)(n-2)), k_4=[n(n+1)M_4-3(n-1)M_2^2]/[(n-1)(n-2)(n-3)]. A fixed rational scale is handled by its j-th power. The summary does not prove shard ownership: require a separate identity/partition manifest and local raw verification.
+
+## Tests with source data
+Fetch the numeric Y columns from [NIST Lew](https://www.itl.nist.gov/div898/strd/univ/data/Lew.dat) and [NIST Michelson](https://www.itl.nist.gov/div898/strd/univ/data/Michelso.dat). They contain 200 integer deflections and 100 decimal observations, respectively. For Michelson multiply by 100 before integer calculations. Source numeric-stream SHA256s (canonical numeric lines, not whole downloads) are 8e3286e26e8274619e6b34d8a388451f10ee17b232acf5b9b547fae804339b8f and 2d1b390587f87f21e166e4713ae8ad90aee37fcbde5119aabb9b81d42f5a31d3.
+
+- Lew exact k_1=-35487/200 and k_2=3061142631/39800. Standard deviation agrees with the published NIST value. The historical int16 computation of k_2 was negative.
+- Michelson scaled-integer k_1=749631/25, k_2=4682/75, k_3=-123216/13475, k_4=5190843206/3921225. Divide k_j by 100^j for original units. The independent rational calculation of k_4 in original units is about 1.32378101384e-5; historical float input gave about 6.80059590222e-6 without a warning. NIST publishes certified standard deviation, not a certified k_4; the latter is computed here.
+- Every two-way split (199+99 positions) and tested three-way association (198+98) agrees with direct rational calculation. An integer-offset translation control and a mutated shard summary were independently checked. Centered floating-point direct calculation also achieves accurate answers in these instances.
+
+Reproduction: compute moments by direct exact deviations, then compute the six-integer summaries and merge each split to cross-check the same four formulas. No raw source data are redistributed. No throughput, constant-size byte bound, new upstream bug, physical inference or universal superiority claim.
