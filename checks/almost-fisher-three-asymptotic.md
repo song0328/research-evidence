@@ -1,0 +1,37 @@
+# Asymptotic coefficient two for 3-almost Fisher families
+December 2026. This is an original, scoped proof note, not peer review or a priority claim.
+
+Let (f(n,k,\lambda)) be the largest number of distinct subsets of an (n)-element set when each subset has at most (k) other subsets meeting it in a cardinality different from (\lambda). We show
+[
+ f(n,3,\lambda)\le 2n+4,qquad
+ \lim_{n\to\infty}\frac{\max_{0\le\lambda\le n}f(n,3,\lambda)}n=2.
+]
+For general (k\ge1), an immediate consequence is (f(n,k,\lambda)\le (2n+4)\lceil(k+1)/4\rceil). The finite exact optimum for (k=3) is not settled. The double-limit conjecture with leading coefficient (1/4) for large (k) likewise remains open; the new upper limsup is (1/2). For (\lambda=0) use the stronger known result of Das, Sudakov and Vieira.
+
+## Prior and scope
+[Das, Sudakov, Vieira (2016), Almost-Fisher families](https://arxiv.org/abs/1408.3496), Theorem 1.4, Corollary 1.7 and §6, established the general disjoint-case bound, the (3n-2) upper for the next case, and the (2n-2) construction. We credit their construction and the standard defective partition principle in full. [Gentner and Rautenbach, Some Bounds on the Zero Forcing Number of a Graph](https://arxiv.org/abs/1608.00747), Lemma 3, gives the greedy forcing extension principle; the required subcubic specialization is shown directly below. No reliance on their full graph classification is needed. A focused prior review did not establish priority of this particular combination.
+
+## Proof of the new upper
+Let (v_i) be the indicator vectors of the (m) sets, (V) the matrix with these columns, and (M=V^TV-\lambda J). The graph on the sets with an edge for every nonzero off-diagonal entry of (M) has maximum degree 3. The matrix decomposes by its connected components. Its rank is at most (n+1), and it has at most one negative eigenvalue, because the quadratic form is nonnegative on the hyperplane of coefficient sum zero. Thus at most one component matrix is not positive semidefinite.
+
+A set of size less than (\lambda) is adjacent to every other set, so (m\le4). If an isolated vertex has set size (\lambda), its set is a common core of every other set. After deleting the core, the known disjoint-case bound is (m\le 5(n-\lambda)/3+1), or (m=1) if no coordinates remain. Both suffice. Otherwise isolated diagonal entries are positive; in a nontrivial PSD component every diagonal is positive.
+
+For any principal block on (q) distinct indicator vectors, its rank is at least (\lceil\log_2 q\rceil): restrict the quadratic form to differences of coordinate vectors (e_i-e_1), eliminating (J). The Gram matrix of the corresponding differences has rank equal to their affine dimension. Projection onto a suitable set of that many coordinates is injective on the affine span, so there can be at most (2^r) Boolean points in affine dimension (r).
+
+We also use a direct graph bound. If the initial zero coordinates of a null vector include a seed set and a known-zero vertex has exactly one unknown neighbor, the row equation forces that remaining coordinate to zero. If the seed closes to every vertex, the rank is at least the number of vertices minus the seed size. In a connected subcubic graph a closed known set inducing no isolated vertices can be extended by at least two known vertices at a cost of at most one additional seed: choose a boundary vertex with a known neighbor; it must have exactly two unknown neighbors; seed one, forcing the other. Starting from an edge gives rank at least (q/2-1). Starting from any connected seed whose closure is at least twice its size gives rank at least (q/2).
+
+For connected subcubic components containing a triangle, the stronger half-rank holds. A triangle by itself has rank at least two by the Boolean bound. If a triangle vertex has degree two and another has degree three, seed those two to force the third vertex and an external neighbor. Otherwise all three have one external neighbor each. Three distinct external neighbors are forced by seeding the triangle; one common external neighbor gives (K_4), covered by the Boolean bound. If two triangle vertices (b,c) have the same external neighbor (x), and the third (a) has neighbor (y\ne x), consider (x). Degree two at (x) permits seed (x,b) to force (c,a). Degree three permits seed (b,c,x) to force (a,y) and the third neighbor of (x), if distinct from (y). If that neighbor equals (y) and (y) has degree three, (y) forces a sixth vertex; if (y) has degree two, the connected component has exactly five vertices, so the Boolean bound again gives rank at least three.
+
+A triangle-free PSD component also has rank at least (q/2). Scale the positive diagonal to one and represent the matrix as a Gram matrix of unit vectors. Neighbors of a vertex have mutually orthogonal vectors. Bessel's inequality at each vertex bounds the squared off-diagonal row sum by one; the squared Frobenius norm is at most (2q). The trace is (q), hence Cauchy–Schwarz on the nonzero eigenvalues gives rank at least (q/2). Positive isolated blocks obey the bound.
+
+All components therefore have at least half-rank except possibly one non-PSD triangle-free component, which loses at most one by the adjacent seed bound. Summing ranks gives (m/2-1\le n+1), as desired. The exceptional inertia term cannot simply be dropped: two disjoint sets of size three with (\lambda=2) give a two-by-two block with diagonals 1 and off-diagonals −2.
+
+## Limits and general k
+The prior lower construction works for every (n\ge4): take (N), the largest power of two at most (n); pairs of complementary fibers of each nonzero linear functional on (\mathbb F_2^{\log_2N}) provide (2N-2) distinct sets with mixed-fiber intersections (N/4). For each of (n-N) new coordinates, choose a different pair and add the coordinate to each set of that pair, retaining the old sets. Cross-pair intersections stay (N/4), and each pair group now has at most four members, so at most three bad intersections per member. Size (2n-2). Together with the new upper this establishes the limit 2.
+
+Partition the bad-intersection graph into (t=\lceil(k+1)/4\rceil) classes minimizing the number of internal edges. A vertex with four internal neighbors has some other class with at most three neighbors, so moving it decreases the objective. Each class has maximum degree 3. Summation gives the stated general upper.
+
+## Independent finite checks (not substitutes for the proof)
+A separate direct bit-mask enumeration of connected subcubic graphs containing triangles, orders 3 through 7, gave 1, 19, 270, 4410, 88410 labeled graphs. Seed closure at size at most floor(q/2) failed only for 1 triangle, 1 labeled K4, and 30 labeled instances of the described five-vertex exception; all are covered by the Boolean affine bound. A separate bit-set enumeration of the prior lower construction for n=4 through 63 checked 160,790 unordered set pairs in 60 families, with no bad-degree or distinctness violation.
+
+Reproduce the finite graph check by enumerating unordered simple edges, rejecting degree>3, keeping only connected triangle-bearing graphs; for every initial seed with size at most floor(q/2), repeatedly add the only unseeded neighbor of any seeded vertex until closure stops. Reproduce the lower check by representing each fiber as a bit mask and counting set intersections by popcount. These are finite controls; all-n upper and the limit rest on the hand proof above.
