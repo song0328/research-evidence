@@ -1,0 +1,57 @@
+# Maximizers of weighted binomial sums for rational weights
+
+**Scope.** This research note proves an eventual maximizer formula for every fixed rational weight (w>1), including the sharp threshold 213 for (w=3/2). This is not a claim about every finite m, irrational weights, or historical priority. It addresses the assertions in §6 of S. P. Glasby, [The maximizing input for a weighted partial sum of binomial coefficients](https://arxiv.org/abs/2612.27894), which states the residue-class question and the specific threshold but does not prove them there. The continued fraction used below is the earlier result of [Glasby–Paseman](https://arxiv.org/abs/2310.12517).
+
+## Rational weights
+
+For integers 0≤r≤m write S(r)=sum(i=0..r) binom(m,i) and G(r)=S(r)/w^r. For each fixed rational w=p/q>1 in lowest terms, sufficiently large m has the unique maximizing index
+
+    r*=ceil((m+2w/(w-1))/(w+1))-1.
+
+To prove this, define
+
+    T(r)=S(r-1)/binom(m,r)
+        =sum(j=1..r) product(i=0..j-1) (r-i)/(m-r+i+1).
+
+The sign of G(r)-G(r-1) is the sign of 1-(w-1)T(r). Each common factor in T(r) strictly increases with r, and a new positive term is added, so T is strictly increasing.
+
+Set N=m/(1+w), d=r-N, z=1/w. For fixed d the jth product is z^j times the product of (1+(d-i)/N)/(1+(i+1-d)/(wN)). Define A_i=(d-i)-(i+1-d)/w and B_i=((i+1-d)/w)^2-(d-i)(i+1-d)/w. Expanding yields
+
+    T=1/(w-1)+C1/N+C2/N²+o(N^-2),
+    C1=((w²-1)d-2w)/(w-1)^3,
+    C2=sum(j≥1) z^j [sum(i<j) B_i + sum(i<k<j) A_i A_k].
+
+For justification, truncate at K log N with fixed sufficiently large K. The successive factors are decreasing in i and the first tends to z<1, making the tail o(N^-2). Within the truncation all numerators and denominators in the expansion have deviations O(log N/N); multiplying through second order gives an error O(log^6 N/N³) uniformly, weighted by z^j. Restoring the coefficient tails retains o(N^-2).
+
+The first-order root is d0=2w/(w²-1). At that root put u=1/(w-1) and c=(w+1)/w. Then A_i=c(u-i), B_i=(A_i²-A_i)/(w+1). The sum of the linear A terms vanishes, so
+
+    C2=1/2 sum(j≥1) z^j [(sum A_i)^2-((w-1)/(w+1)) sum A_i²].
+
+Using sum(j≥1) z^j (j)_k=k! w u^(k+1) for k≥1, the first squared sum is c² w u³(u+1)(2u+1), and the second is c² w u³(u+1). Thus C2>0. In particular an exact first-order integer crossing still has strictly negative increment eventually.
+
+On each of the p+q residue classes of m, the two integers ceil(N+d0)-1 and ceil(N+d0) give fixed d values. The first has d<d0; the second has d≥d0. The expansion gives opposite strict increment signs for sufficiently large m in each class, including equality at d0 by C2>0. There are finitely many classes, and strict monotonicity establishes the unique maximum.
+
+An effective threshold is obtained by evaluating the continued fraction H for (m-r) binom(m,r)/S(r)=a0+H, with a_i=m-2r+3i and b_i=2i(r+1-i). For large m the even truncation of depth 2 gives a lower estimate, and odd depth 3 an upper estimate. Each fixed first k map x↦b_i/(a_i+x) has Lipschitz constant O(1/m) on nonnegative x and the remaining tail is bounded. Accordingly depth k has error O(m^-k), small enough to certify the two signs of w(a0+H)-(w-1)(m-r), even at d0 where this expression has order 1/m. For each residue, clearing positive denominators produces polynomials of eventually strict desired sign. Shift the nonnegative progression variable until the signed polynomial has a positive constant and all nonnegative coefficients; the positive leading term ensures termination. This provides a finite effective threshold, not necessarily minimal.
+
+## Exact certificate for w=3/2
+
+Here r*=floor((2m+11)/5). Write m=M+5t with M=213,...,217, t≥0. The lower candidate and its successor are r=R+2t. The table gives the depth and the coefficients, in ascending powers of t, of the signed numerator P. Define the finite fraction N/D by starting (N,D)=(0,1) and, descending i from the given depth to 1, replacing (N,D) by (b_i D,a_i D+N). At the lower candidate take P=[3a0-(m-r)]D+3N, at the successor take its negative. All a_i and D are positive here. The even/odd fraction comparison therefore certifies strict positive/negative increments respectively.
+
+|M|R|Depth|Coefficients|
+|---:|---:|---:|:---|
+|213|87|2|3384, 207, 3|
+|213|88|1|32, 2|
+|214|87|2|7758, 395, 5|
+|214|88|3|103248, 4980, 60|
+|215|88|2|1380, 118, 2|
+|215|89|1|66, 3|
+|216|88|2|5680, 304, 4|
+|216|89|3|212482, 11951, 206, 1|
+|217|89|6|84889152, 626617464, 57766454, 2090425, 36753, 311, 1|
+|217|90|1|100, 4|
+
+All ten signed polynomials have positive constant and nonnegative coefficients. Hence every t≥0 is covered exactly, rather than sampled. For m=212 the formula would select r=87, but 2 binom(212,87)-S(86) = -3783138208672882413079853675373526500695544902994099564320 < 0, excluding that candidate by the original increment test. Thus 213 is the sharp eventual threshold.
+
+## Reproduction
+
+The table was independently regenerated by exact integer polynomial addition and multiplication using the backward fraction recurrence. The last finite failure was independently regenerated using c_0=1, c_r=c_(r-1)(213-r)/r and S(r)=S(r-1)+c_r, stopping at r=87 for m=212. Neither certificate relies on floating-point optimization. The earlier continued-fraction identity and odd/even comparison are credited above; this proof and certificate are independently written. No peer-review or priority assertion is made.
