@@ -1,0 +1,14 @@
+# A quadratic worst-case lower bound for singleton temporal reachability on trees
+
+Assign pairwise distinct times to the edges of a tree; a temporal path has strictly increasing times. Reachability includes the source. Let integer Δ≥2, 1≤r<Δ. Take a tree of depth H≥1+Δ−r+ceil((Δ−1)/r) with root degree Δ, every nonroot internal vertex of degree Δ, and leaves all at depth H. Every bijective edge order has a source reaching at least B=Δ+1+r(Δ−r) vertices. Choosing r=ceil(Δ/2) gives Δ+1+floor(Δ²/4). For the maximum over finite trees of maximum degree Δ of their minimum maximum reachability, the order is therefore Θ(Δ²) by the prior upper bound below.
+
+## Proof
+An edge is early at an internal endpoint if it ranks among that endpoint's first Δ−r edge times. If some internal vertex u has at least Δ−r neighbors for whom their shared edge is early, u reaches all Δ neighbors and at least r subsequent neighbors through each such neighbor. All second-neighborhood witnesses are distinct by acyclicity, giving B.
+
+Otherwise, every internal vertex has fewer than Δ−r neighbors classifying its incident edge as early. Choose a root child with a late parent edge. At any internal vertex with late parent edge, its first Δ−r edges go to children. Until the last internal level, at least one of those early children has late parent edge at the child itself. Repeat, then choose an early edge to a leaf. The resulting root-to-leaf chain traversed upward is strictly increasing. Starting at that leaf, the source reaches itself and its first parent, and at every internal vertex at depths 1 through H−1 reaches at least r later neighbors, including the next parent on the chain. These vertices are disjoint across the internal levels: any second connection would make a cycle. Thus the reachability size is at least 2+r(H−1)≥B.
+
+## Verification
+The witness can be constructed by scanning local incident time ranks then either enumerating the qualifying second-neighborhood vertices or selecting the above root-to-leaf chain. Given the order, verify every witness with an increasing-path traversal of the unique tree paths. Earlier exact controls covered 430 edge orders on the regular-root families Δ=2..7, including four chain cases, and compared with reverse edge-time dynamic reach sizes. These finite controls are not the proof. The star has exactly Δ+1 and coincident times on all edges invalidate the distinct-time premise.
+
+## Prior work and scope
+[Enright, Meeks and Skerman, Assigning times to minimise reachability in temporal graphs, JCSS 115 (2021), Corollary 4 and Lemma 7](https://arxiv.org/pdf/1802.05905) supplies the Δ²+1 upper bound and a stronger specific binary-tree lower bound of 8. The new statement here is the general regular-root family lower bound, not their complexity open problem, not a tight coefficient or approximation-ratio lower bound, and not epidemiological validation or absolute priority.
