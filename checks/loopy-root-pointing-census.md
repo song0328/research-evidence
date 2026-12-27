@@ -1,0 +1,23 @@
+# Root pointing from a shifted component-size polynomial
+
+For a rooted tree H of order N and integer g≥3, sum over all subsets J of its edges. In each forest, write z_(g−1+r) for the root component of size r, and z_s for each other component of size s. Denote the resulting polynomial by Ψ. The corresponding independently pointed invariant Ω instead writes w^r for the root component. The rooted U polynomial Ω distinguishes rooted trees (Aliste-Prieto, de Mier and Zamora, Theorem 9, cited in the original loopy polynomial paper).
+
+**Two scopes.** Ψ recovers Ω if every branch of H−root has at most g vertices. This class is closed under equality of Ψ. Also for N≤g+4, Ψ distinguishes rooted trees; symbolic pointing works except g=3,N=7, already covered by the original paper's computation.
+
+Every monomial's ordinary degree p is its component count, the sum of indices is N+g−1, and its root factor index is ≥g. The root degree d is the coefficient of z_(g+1) z_1^(N−2) (N=1 trivial). Across all monomials of degree p, the total number of root-isolated terms is binomial(N−1−d,N−p): choose all selected edges from those not incident to the root.
+
+For bounded branches the root factor has a maximal index; equal-index ties do not affect the recovered pointed monomial. In any tree, a monomial whose maximum is g must have isolated root. In the bounded-branch tree these terms already account for the full isolated-root count 2^(N−1−d). A second tree with equal Ψ therefore cannot have an isolated-root term with a larger factor. A branch >g would give such a term by selecting exactly its internal edges. This proves closure and recovery.
+
+For N≤g+3, two distinct possible root indices ≥g appear only in partitions (g,g+1), (g,g+2), (g,g+1,1) when the total index constraint permits each. At fixed p there is at most one unresolved partition. The census subtracts all unambiguously isolated terms and determines the number pointing to g; all others point to the larger index.
+
+At N=g+4 with g≥4, total index 2g+3 yields the possible ambiguous partitions: for p2, (g,g+3),(g+1,g+2); p3, (g,g+2,1),(g,g+1,2); p4, (g,g+1,1,1). Census resolves (g,g+3) and p4 immediately. When d≥3, p2 cannot have root component size two since the root plus its neighbor would require at least two omitted incident edges; p3 cannot have isolated root. Remaining assignments then follow.
+
+For d≤2 recover the degree multiset of root neighbors. In the terms with k=1,2,3 selected edges, a factor z_(g+1) can only come from root component size2 because nonroot component size≤4. Its total coefficient is Σ_{v~root} binomial(N−d−deg(v),k−1): select root–v and forbid other edges incident to either endpoint. For at most two neighbors these three moments uniquely determine the unordered values N−d−deg(v). They give the total root-size-two coefficient at p2 via k=N−2, and subtraction resolves (g+1,g+2).
+
+For p3, the isolated-root assignment in (g,g+2,1) means H−root splits into a singleton and one large component. If d=2, all nonroot edges are included, so its count equals the indicator of a leaf neighbor. If d=1, remove a single edge of H−root; the count equals its number of leaves. The nonroot degree histogram follows from the multiplicity of z1 in each selected edge count k: it is Σ_{v≠root} binomial(N−1−deg(v),k). Triangular inversion gives the histogram, and removing a root leaf creates one extra leaf precisely when its neighbor has degree2. This count resolves the first p3 partition; the root-isolation census resolves the other. All remaining pointing is unambiguous.
+
+Finite direct controls through N=10: 5,993 N≤g+3 recovery comparisons, 1,120 N=g+4,g≥4, and 5,485 max-branch≤g comparisons passed; N=7,g=3 has 48 rooted shapes and agrees with the prior computation. These do not establish unrestricted recovery.
+
+For a simple unicyclic graph with cycle length g, collapsing the cycle gives H of order N=n−g+1. Kirillov et al. Corollary 9.6/Proposition 9.8 express equality of the two invariants by the common inactive data and Ψ_{H,g} or Ψ_{H,g+1}. Pointing recovers Ω in both specializations under the new scopes, so the U and loopy invariants have equivalent distinguishing power for branch sizes≤g or cyclic component n≤2g+3, with arbitrary forest components.
+
+Reference: Kirillov, Nenashev, Shapiro and Vaintrob, [The Loopy Polynomial](https://arxiv.org/pdf/2609.07728), Conjecture 9.7, Remark 9.9, Theorem 9.11 and Corollary 9.12. The prior strict bound <g and computation through N=13 are explicitly credited. Full rooted injectivity and simple-graph equivalence remain open; no priority claim.
