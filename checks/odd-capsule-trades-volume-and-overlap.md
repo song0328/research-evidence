@@ -1,0 +1,25 @@
+# Odd-dimensional capsule trades: bounds and overlap
+
+Original scoped proof note, 27 December 2026. The questions are in Section 9 of Shi–Krotov–Song, [Minimum Volume of Capsule Trades](https://arxiv.org/html/2612.33404v1), which establishes the even-dimensional value and reports the odd n=7 value 6. For odd n>=5 our bounds are
+$
+2^{(n-3)/2}+1 \le V(n)\le 3\cdot 2^{(n-5)/2}.
+$
+Thus the growth exponent is 1/2, the ratio of bounds below 1.5, and V(5)=3. The exact general odd minimum is unresolved. With overlap allowed within each side but signed indicator sums preserved, the minimum is 2 for n>=3. No historical priority or peer-review claim.
+
+## Disjoint capsules
+
+Use the source's parity extension into dimension N=n+1: each extended capsule is the union of the two odd-neighbor sets of even centers at distance two. The parity extension preserves equality and disjointness. Each capsule has size 2(N-1) and its two centers are uniquely determined for N>=4: a different even vertex shares at most three neighbors with the union (if distance two from both, their two pairs of neighbors share at least one). On a given side a center has exactly one same-side center at distance two, its partner, since distinct capsules cannot overlap.
+
+Let t be volume, c the number of common centers and S the symmetric difference of center sets, of size 4t-2c. S is nonempty or the distance-two partner condition forces common capsules. For x in S, make a graph on coordinate indices with edge ij if x+e_i+e_j is an opposite-side exclusive center. Its degree is at most two, since an odd vertex is covered by at most two centers on a side. Adjacent edges correspond to partner centers, so components other than isolates are an edge or a two-edge path. At least N-2 coordinates are covered; all N are covered if x lacks a common partner, because only its own partner could account for an odd neighbor covered solely by a common center, and partners share exactly two neighbors. At most A<=2c exclusive centers have a common partner.
+
+For a uniformly random coordinate order, form the binary prefix trie of S. Choosing each branch with probability 1/2 gives leaf masses 2^{-b(x)} summing to one. Coordinate i preceding an adjacent j in x's graph guarantees a branch on x's path. The number B_x of these guaranteed branches is no greater than b(x). Each edge component contributes one; each two-edge path contributes one with probability 1/3 and two with probability 2/3. Independent relative orders on components give expected 2^{-B_x}=(1/2)^e(1/3)^p<=2^{-q_x/2}, where q_x=2e+3p; inequality is strict if p>0.
+
+Summing yields 1<=2^{-N/2}(|S|+A)<=4t*2^{-N/2}. At equality every local graph is a matching, all exceptional centers have exactly two uncovered coordinates, and every trie order has b(x)=B_x. A capsule with two exclusive centers contradicts this: their shared odd neighbor must be covered by an opposite exclusive center, whose coordinate graph has adjacent edges. Two common centers cannot pair together without yielding a forbidden common capsule. Thus every exclusive center has a common partner. If an uncovered coordinate varied across S, placing it first creates an extra branch, contrary to equality. Conversely a covered coordinate varies across S. Hence all exclusive centers have the same two uncovered coordinates, and each common partner differs in exactly those positions. A common center has distinct exclusive partners on both sides, which would then be identical. This contradiction excludes equality when N is even, proving the lower bound.
+
+## Construction and overlap
+
+In the ordinary 5-cube take center pairs X={(1,2),(12,20),(27,31)} and Y={(0,4),(11,19),(29,30)} with integer binary labels. Direct radius-one union checks give equal covered sets of 30 vertices, pairwise disjoint capsules in each collection and disjoint center sets across collections. After parity extension to N=6, lift by appending 00 to X and 11 to Y on one side, and 00 to Y and 11 to X on the other. The old layers agree by the previous trade; the mixed suffix layers each cover the union of the two old center sets, disjoint within each side. The two new collections have disjoint centers, so repeat and project, doubling volume at each two-coordinate lift. This gives the upper bound.
+
+For the overlap variant, take four corners of a square face. Compare the two capsules on horizontal edges with the two on vertical edges. For adjacent centers, the two closed balls intersect exactly in their centers. Therefore each side's summed indicator equals the sum of four ball indicators minus the indicator of the four corners. For n>=3 the four capsules are distinct (center uniqueness in parity extension); volume one would require identical capsules, forbidden for nontrivial trades.
+
+Controls: direct ball unions verify the seed; lifts through ordinary dimension 15 have volumes 3,6,12,24,48,96. Exact trie controls on the seed and its first lift used 720 and 40,320 coordinate orders respectively, together with a common-center seed. The asymptotic statement is an analytic bound, not extrapolation from these checks.
