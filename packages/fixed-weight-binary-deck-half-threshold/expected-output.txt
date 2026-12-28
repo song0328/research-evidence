@@ -1,0 +1,8 @@
+cubic difference controls: {'random triples': 13997, 'equal gaps': 13711, 'clustered gaps': 286, 'forced cluster': 4284, 'b=0': 119}
+primitive polynomial specialization: 1800 polynomials; 144183 good integer nodes; 585 degree-four observations; 0 identically repeated cubics skipped
+quadratic normalization and pole controls: 20486
+matching inequality finite exact controls: 110066
+direct deck-to-binomial controls: 15102
+p=3 negative: [1, 1, 2] [4, 4, 4] expected from false extension [5, 5, 5]
+bounded-range and singleton negative controls passed
+finite criterion witness k,s,p,q: 2000 3500 1753 1979
