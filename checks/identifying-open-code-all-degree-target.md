@@ -13,9 +13,9 @@ This is a tree on n=4(Δ−1)s vertices with maximum degree exactly Δ; in parti
 **Lower bound.** Every long-arm support x_j belongs to every IO-code, since it is the unique neighbor of y_j. In any star, at most one member of the set consisting of c and its long leaves may be absent: if c is absent, each y_j is forced by nonempty code-neighborhood at x_j; if two different long leaves are absent while c is present, their supports have equal code-neighborhood {c}. If the partner short vertex u' is absent, then u must see c, forcing c, and any omitted y_j would give its support the same signature {c} as u. Thus the number of omissions among c and long leaves is bounded by the indicator that the partner short vertex is selected. Let b1,b2 be the selection indicators of the two shorts in a module. The number of omissions in that module is at most (2−b1−b2)+(b1+b2)=2. The argument remains valid after adding center-to-center edges. Hence γ_IOC≥n−2s.
 
 **Upper bound.** Choose every center, long support and long leaf, and omit the two short vertices of each module. A short sees its own center alone, a long leaf its own support alone, a support its own center and long leaf, and a center at least two of its own supports and possibly an external center. These are nonempty and distinct; their physical vertex identities separate signatures within and across modules. This is an IO-code of size n−2s, so
-[
+$
 \gamma^{IOC}(G)=n-2s=\frac{2\Delta-3}{2\Delta-2}n.
-]
+$
 As s is arbitrary, the proposed ratio is attained at unbounded orders for each fixed Δ≥4.
 
 ## Reproducible finite controls
