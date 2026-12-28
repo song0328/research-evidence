@@ -2,20 +2,20 @@
 
 ## Problem and scope
 
-Let (N_6) be the least order of a finite simple graph that guarantees a regular induced subgraph on exactly six vertices. The published bounds are (28\leq N_6\leq52). Dyson and McKay report that their 16 known examples on 27 vertices contain the lexicographic product (C_5[C_5]). Dyson's later paper classifies the graphs of orders 24 and 25 with neither a regular-six subgraph nor a five-clique nor an independent five-set: each order has one isomorphism class.
+Let $N_6$ be the least order of a finite simple graph that guarantees a regular induced subgraph on exactly six vertices. The published bounds are $28\leq N_6\leq52$. Dyson and McKay report that their 16 known examples on 27 vertices contain the lexicographic product $C_5[C_5]$. Dyson's later paper classifies the graphs of orders 24 and 25 with neither a regular-six subgraph nor a five-clique nor an independent five-set: each order has one isomorphism class.
 
 Sources: [Dyson–McKay, Ramsey numbers for regular induced subgraphs, §5](https://arxiv.org/html/2604.08215v1), [Dyson, Upper bounds for Ramsey numbers for regular induced subgraphs of order six, Theorem 3.1 and Table 3](https://arxiv.org/html/2612.14762v1). We rely on the latter classification as published, rather than claiming to repeat its census. The paper also describes compatible-row methods (§4).
 
 We verify three exact obstructions:
-1. A graph containing induced (C_5[C_5]) cannot have three additional vertices without inducing a regular six-set.
-2. If (D) is obtained by deleting one vertex of (C_5[C_5]) and adding an isolate, a regular-six-free graph containing (D) and two extra vertices must restore an induced (C_5[C_5]). Thus three extra vertices are impossible.
-3. If (P) is (C_5[C_5]) with one vertex deleted, four additional vertices are impossible.
+1. A graph containing induced $C_5[C_5]$ cannot have three additional vertices without inducing a regular six-set.
+2. If $D$ is obtained by deleting one vertex of $C_5[C_5]$ and adding an isolate, a regular-six-free graph containing $D$ and two extra vertices must restore an induced $C_5[C_5]$. Thus three extra vertices are impossible.
+3. If $P$ is $C_5[C_5]$ with one vertex deleted, four additional vertices are impossible.
 
-Consequently, in a hypothetical 28-vertex regular-six-free graph, if (S) hits all five-cliques and (T) hits all independent five-sets, then (|S\cup T|\geq5). Otherwise deleting their union leaves at least 24 vertices; any 24 of them form the unique classified graph (P), contradicting item 3. This is a global **necessary condition**, not a proof of nonexistence of every 28-vertex example.
+Consequently, in a hypothetical 28-vertex regular-six-free graph, if $S$ hits all five-cliques and $T$ hits all independent five-sets, then $|S\cup T|\geq5$. Otherwise deleting their union leaves at least 24 vertices; any 24 of them form the unique classified graph $P$, contradicting item 3. This is a global **necessary condition**, not a proof of nonexistence of every 28-vertex example.
 
 ## Proof and exact verification
 
-Write the original 25 vertices as ordered pairs in ℒ5×ℒ5. Adjacency holds between neighboring outer cycle classes, or between neighboring inner vertices in the same class. For a new vertex with adjacency mask (x), a five-set (U) of old vertices with degrees (d_i) would become regular of degree (r) if (d_i+x_i=r) and ∑x_i=r. Therefore (4r=\sum d_i). When integral and feasible, this gives exactly one prohibited restriction of the new adjacency mask on that five-set. Generate every such restriction. An exact binary recursive search enumerates all masks avoiding this list, with no symmetry assumption. Unit restriction propagation is valid because a forbidden full assignment is being avoided; all remaining binary decisions are exhaustively split.
+Write the original 25 vertices as ordered pairs in Z/5Z × Z/5Z. Adjacency holds between neighboring outer cycle classes, or between neighboring inner vertices in the same class. For a new vertex with adjacency mask $x$, a five-set $U$ of old vertices with degrees $d_i$ would become regular of degree $r$ if $d_i+x_i=r$ and $\sum_i x_i=r$. Therefore $4r=\sum_i d_i$. When integral and feasible, this gives exactly one prohibited restriction of the new adjacency mask on that five-set. Generate every such restriction. An exact binary recursive search enumerates all masks avoiding this list, with no symmetry assumption. Unit restriction propagation is valid because a forbidden full assignment is being avoided; all remaining binary decisions are exhaustively split.
 
 For each pair of actual admissible masks (including repetitions), both choices of the mutual edge are tested on every four-set of old vertices. A regular six-set containing the two new vertices exists exactly when each of the six induced degrees equals the same number. One-point and old-core tests already exclude regular six-sets using fewer than two new vertices.
 
@@ -24,7 +24,7 @@ The exact classes are:
 - Deleted-plus-isolate core: 93 masks, of which exactly one (binary mask 16253433 in the indexing below) restores the deleted vertex; the other 92 have 21–25 neighbors. All admissible two-mask states contain exactly one restoration mask. Two copies of the restoration are impossible. Therefore three additional vertices cannot coexist.
 - Deleted core without the isolate: 93 masks, 46 low with at most three neighbors, 46 high with at least 21 neighbors, one restoration. The two-mask test forbids all 4,326 same-category states, including both internal-edge choices and repetitions. Thus four added vertices force two in the same category, contradiction.
 
-The following independent dependency-free program generates the cores, checks every old six-set, generates all forbidden five-set restrictions, exactly branches on all 24/25 binary variables, and checks every two-new-vertex state. In particular it does not use the original symmetry-orbit enumeration or any solver timeout. It verifies the classification premise for the displayed representative (P), not the cited uniqueness census.
+The following independent dependency-free program generates the cores, checks every old six-set, generates all forbidden five-set restrictions, exactly branches on all 24/25 binary variables, and checks every two-new-vertex state. In particular it does not use the original symmetry-orbit enumeration or any solver timeout. It verifies the classification premise for the displayed representative $P$, not the cited uniqueness census.
 
 ```js
 function check(mode){
