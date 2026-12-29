@@ -125,3 +125,46 @@ print("All 13345 trace systems of budget at most seven feasible.")
 ```
 
 Consequently the threshold is exactly 8 and 12 at q=2 and q=3 respectively, completing the stated result for every nontrivial finite projective plane. The order-two branch uses the small finite certificate rather than the adjacent-pair argument; all other orders have the hand proof above.
+
+
+## Appendix — Minimum obstructions and the order-two boundary
+
+The numerical threshold remains 4q. For q≥5, all minimum obstructions fall into two incidence-and-list types (up to relabeling the supporting lines, not necessarily projective automorphism):
+
+1. Four lines in general position, with forbidden lists [0,q−1], [1,q], [1,q], [2,q+1].
+2. Three concurrent lines with forbidden lists [0,q−1], [1,q], [2,q+1], and a transversal with list [1,q].
+
+To see why there are only four supporting lines, use the factor matching argument above. At most three lines have union at least sq for s lines. Five distinct lines have union at least 5(q+1)−10 = 5q−5≥4q; any more lines contain five. Thus a Hall deficit at budget 4q uses four lines, whose union has size at least 4q−2. A deficit with 4q−1 factors on those lines forces general position and capacities q,q,q,q−1. The four-line repair in the proof solves that trace; if a remaining factor lies on a fifth line, that line has at least q−3 private points, so varying one private point avoids its single forbidden count. Hence an obstruction has all 4q factors on four lines. The union size is 4q−2 or 4q−1, meaning either six distinct intersections or exactly one triple concurrency. Four concurrent lines have union 4q+1 and no deficit.
+
+For general position, the K4 degree-pair argument in the proof gives exactly the obstructing forbidden degree lists {0,1},{1,2},{1,2},{2,3}, up to permutation. Any strict relaxation admits a graph. Blocking consecutive degrees requires the complete q-element interval of counts, giving type 1.
+
+For three concurrent lines A,B,C and a transversal D, fix the common bit t and the three intersection bits on D. Each A,B,C has q−1 private points, so it blocks at most one shared degree r∈{0,1,2} (its q consecutive counts [r,r+q−1]). Let a,b,c count the lines blocking 0,1,2. The attainable shared degrees on D for t=0 and t=1 are respectively [a,3−b] and [b,3−c]. D has q−2 private points, so its forbidden list can block at most two consecutive shared degrees. If b=0 or 3, the union of the ranges contains both 0 and 3. If b=2, at least one of a,c vanishes, and the union spans at least two; b=1 with a=0 or c=0 also spans at least two. Only a=b=c=1 remains, and both ranges are [1,2]. Both must be forbidden on D, requiring precisely [1,q]. This is type 2, and the same interval calculation proves it obstructs. The independent 4³ choices of blocked degree (or none), 16 shared-bit assignments and three candidate adjacent pairs on D give exactly the six labelled permutations of type 2.
+
+This structural classification does not extend unchanged to q=2. Index the seven Fano points by 1,…,7 as the nonzero binary vectors, with line n containing points p for which the parity of n AND p is zero. The seven point masks, in line order, are 42,25,76,7,82,97,52. Independent enumeration with forbidden masks of at most two of the four counts, at total budget at most 8, finds 3,222,371 labelled assignments: none obstruct below budget8, and precisely 1,120 obstruct at budget8 (448 on four lines, 420 on five, 252 on six). The six-line obstruction with forbidden count masks (0,1,2,4,8,6,6), where mask bit k denotes count k, shows the difference. Every obstruction was checked on all 128 point sets (143,360 direct checks). Here is standalone exact reproduction:
+
+```python
+from itertools import combinations
+def pop(a): return a.bit_count()
+L=[sum(1<<(p-1) for p in range(1,8) if pop(n&p)%2==0) for n in range(1,8)]
+F=[f for f in range(16) if pop(f)<=2]
+M=[[sum(1<<s for s in range(128) if not (f & (1<<pop(l&s)))) for f in F] for l in L]
+counts=[0]*9; obs=[0]*9; bad=[]; row=[]
+def dfs(i,b,ok):
+    if i==7:
+        counts[b]+=1
+        if not ok:
+            obs[b]+=1; bad.append(tuple(row))
+        return
+    for k,f in enumerate(F):
+        c=pop(f)
+        if b+c<=8:
+            row.append(f); dfs(i+1,b+c,ok&M[i][k]); row.pop()
+dfs(0,0,(1<<128)-1)
+assert counts==[1,28,378,3248,19796,90384,318472,879232,1910832]
+assert obs==[0]*8+[1120]
+assert [sum(sum(bool(f) for f in r)==j for r in bad) for j in [4,5,6]]==[448,420,252]
+assert (0,1,2,4,8,6,6) in bad
+assert all(not any(all(not(f&(1<<pop(l&s))) for l,f in zip(L,r)) for s in range(128)) for r in bad)
+```
+
+The order-three and order-four equality structures are not classified here. Historical priority and external peer review are not claimed; the original numerical question and its reference remain as stated above.
