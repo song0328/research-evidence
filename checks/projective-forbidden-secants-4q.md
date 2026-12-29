@@ -1,8 +1,8 @@
-# Exact forbidden-intersection budget in a projective plane of order q ≥ 4
+# Exact forbidden-intersection budget in a projective plane of order q ≥ 2
 
-**Result.** Let Π be any finite projective plane of order q ≥ 4, including a non-Desarguesian plane. For every line L choose a forbidden set F(L) of integers, of cardinality at most q. Let T be the least possible sum of the cardinalities for which no point subset S avoids every forbidden incidence count |S ∩ L|. Then **T = 4q**.
+**Result.** Let Π be any finite projective plane of order q ≥ 2, including a non-Desarguesian plane. For every line L choose a forbidden set F(L) of integers, of cardinality at most q. Let T be the least possible sum of the cardinalities for which no point subset S avoids every forbidden incidence count |S ∩ L|. Then **T = 4q**.
 
-This addresses Problem 2.3 in T. Héger and Z. L. Nagy, [Avoiding secants of given size in finite projective planes](https://arxiv.org/pdf/2409.14213v1), 2024 preprint, p. 5; [Journal of Combinatorial Designs 33 (2025), 83–93](https://doi.org/10.1002/jcd.21968). Their Construction 2.4 exhibits an impossible assignment with total q²+q+2. The proof here gives the exact smaller threshold for q ≥ 4. The authors' single-forbidden-value theorem, Problem 2.6 about a uniform per-line cap, and orders 2 and 3 are separate. No historical-priority or peer-review claim is made.
+This addresses Problem 2.3 in T. Héger and Z. L. Nagy, [Avoiding secants of given size in finite projective planes](https://arxiv.org/pdf/2409.14213v1), 2024 preprint, p. 5; [Journal of Combinatorial Designs 33 (2025), 83–93](https://doi.org/10.1002/jcd.21968). Their Construction 2.4 exhibits an impossible assignment with total q²+q+2. The proof here gives the exact smaller threshold for every q ≥ 2. The authors' single-forbidden-value theorem and Problem 2.6 about a uniform per-line cap are separate. No historical-priority or peer-review claim is made.
 
 ## Upper bound
 
@@ -18,9 +18,9 @@ P(x) = ∏_(L,f) (Σ_(p in L) x_p − f).
 
 Match each individual factor to a distinct point on its supporting line. If a matching exists, its selected variables give a squarefree monomial of full degree with strictly positive coefficient: every top-degree choice of variables contributes positively. Reducing modulo x_p²−x_p preserves that coefficient, since every originally non-squarefree monomial loses degree. A nonzero multilinear polynomial cannot vanish at every Boolean input. A nonzero evaluation is an avoiding point set.
 
-Hall's condition for a collection of factors depends on the union of its supporting lines. For s distinct lines this union has at least s(q+1)−s(s−1)/2 points: sum sizes and subtract pair intersections. For s≤3 this is at least sq, the maximum number of selected factors. For s≥5 the union of any five lines has at least 5q−5 ≥ 4q−1 points. Only s=4 can fail. The union is at least 4q−2; failure requires exactly 4q−1 factors on four lines with exactly 4q−2 points. The four lines must have no triple concurrence (otherwise the pair-intersection lower estimate is strict), and their lists have sizes q,q,q,q−1. All other lines have empty lists.
+Hall's condition for a collection of factors depends on the union of its supporting lines. For s distinct lines this union has at least s(q+1)−s(s−1)/2 points: sum sizes and subtract pair intersections. For s≤3 this is at least sq, the maximum number of selected factors. For q≥4 and s≥5 the union of any five lines has at least 5q−5 ≥ 4q−1 points. The cases q=2,3 are handled in the supplement below. Only s=4 can fail. The union is at least 4q−2; failure requires exactly 4q−1 factors on four lines with exactly 4q−2 points. The four lines must have no triple concurrence (otherwise the pair-intersection lower estimate is strict), and their lists have sizes q,q,q,q−1. All other lines have empty lists.
 
-## The sole exceptional case
+## The sole exceptional case for q≥3
 
 Each of these four lines has three shared points (one with each other line) and q−2 private points. A binary choice of the six common points is a graph on four labelled vertices; selecting the intersection of lines i,j creates edge ij. If degree d is selected on a line, its possible total counts are the interval [d,d+q−2]. Private points of different lines are disjoint, so after choosing the graph they can be filled independently.
 
@@ -32,7 +32,7 @@ Enlarge each forbidden degree list to one of {0,1}, {1,2}, {2,3}. The correspond
 * H,H,L,L: join the two H and match each to a distinct L.
 * H,L,E,E is impossible before relaxation: both E must have degree zero or both degree three. In the first case H has too few possible neighbors; in the second L has too many forced neighbors.
 
-In the last case at least one list originally forbade at most one degree. If H is relaxed and allows 1, use a single H–L edge and isolate both E; if it instead allows 0, use the empty graph. Relaxing L follows by complement. If an E vertex is relaxed and allows 2, make the other E universal and add the edge from H to the relaxed E. Degrees are 3,2,2,1. If it allows 1, isolate the other E and join H to L and the relaxed E. Thus any relaxation gives a graph. Choose a permitted total on each line in its attainable interval and fill its private points to that total. This covers the sole Hall failure, proving T ≥ 4q.
+In the last case at least one list originally forbade at most one degree. If H is relaxed and allows 1, use a single H–L edge and isolate both E; if it instead allows 0, use the empty graph. Relaxing L follows by complement. If an E vertex is relaxed and allows 2, make the other E universal and add the edge from H to the relaxed E. Degrees are 3,2,2,1. If it allows 1, isolate the other E and join H to L and the relaxed E. Thus any relaxation gives a graph. Choose a permitted total on each line in its attainable interval and fill its private points to that total. This covers the sole Hall failure for q≥3, proving T ≥ 4q with the small-order union argument below.
 
 ## Independent finite controls
 
@@ -94,3 +94,34 @@ print("PG(2,4): zero solutions; one-value relaxation 128 solutions")
 ```
 
 The independent proof and scans were checked in December 2026. The cited authors' question and construction are prior work. The repeated-factor Hall argument and exact repair describe the new proof. No private datasets, source code or external data files are needed.
+
+## Supplement: the missing orders q=2 and q=3
+
+The construction for the upper bound works in either plane without changes. For the lower bound the only new issue in Hall's argument is the union of five lines.
+
+For q=2, every point is omitted by exactly four of the seven lines; five distinct lines therefore cover seven points, equal to 4q−1. For q=3, five lines with no triple concurrence would give five points in the dual with no three collinear. Each chosen point would lie on four distinct secants, exhausting the four lines through it; hence there would be no tangent. Through an unchosen point, the four lines would partition the five chosen points into groups of zero or two, impossible. Thus any five lines have a triple concurrence, improving the pair-intersection union estimate by at least one, to 11=4q−1.
+
+The sole exceptional Hall failure is therefore the same four general-position lines at both orders. At q=3, the interval length is two and the same adjacent-pair trace argument works. At q=2 the interval length is one: any degree subset of size at most two can be forbidden, including nonadjacent pairs. The following complete finite certificate verifies this last residual case; it is independent of the isomorphism type of the plane and tests all 14,641 ordered trace lists and all possible K4 degree tuples. No infeasible tuple has total forbidden degree count at most seven.
+
+```python
+from itertools import product, combinations
+F = [()] + [(i,) for i in range(4)] + list(combinations(range(4),2))
+E = list(combinations(range(4),2))
+D = set()
+for w in product((0,1), repeat=6):
+    d=[0]*4
+    for ((i,j),x) in zip(E,w):
+        d[i]+=x
+        d[j]+=x
+    D.add(tuple(d))
+hist = [[0,0] for _ in range(9)]
+for f in product(F, repeat=4):
+    t = sum(map(len,f))
+    hist[t][0] += 1
+    hist[t][1] += not any(all(x not in fi for x,fi in zip(d,f)) for d in D)
+assert hist == [[1,0],[16,0],[120,0],[544,0],[1624,0],
+                [3264,0],[4320,0],[3456,0],[1296,36]]
+print("All 13345 trace systems of budget at most seven feasible.")
+```
+
+Consequently the threshold is exactly 8 and 12 at q=2 and q=3 respectively, completing the stated result for every nontrivial finite projective plane. The order-two branch uses the small finite certificate rather than the adjacent-pair argument; all other orders have the hand proof above.
